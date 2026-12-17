@@ -1,0 +1,1027 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TubeShelf — UI/UX 미리보기 시안</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    :root {
+      --background: #0a0b0e;
+      --card: #141416;
+      --border: #2a2c32;
+      --card-border: #2a2c32;
+      --foreground: #f3f4f6;
+      --muted-foreground: #9ca3af;
+      --primary: #3ea6ff;
+      --primary-foreground: #0b1220;
+      --secondary: #1e1f23;
+      --secondary-foreground: #e5e7eb;
+    }
+    .yt-sim[data-yt-theme="dark"] {
+      --yt-bg: #0f0f0f;
+      --yt-surface: #181818;
+      --yt-surface-2: #272727;
+      --yt-surface-hover: #2f2f2f;
+      --yt-border: rgba(255, 255, 255, 0.12);
+      --yt-text: #f1f1f1;
+      --yt-muted: #aaaaaa;
+      --yt-accent: #3ea6ff;
+      --yt-accent-fg: #0f0f0f;
+      --yt-chip-active-bg: #f1f1f1;
+      --yt-chip-active-fg: #0f0f0f;
+      --yt-popover: #212121;
+    }
+    .yt-sim[data-yt-theme="light"] {
+      --yt-bg: #ffffff;
+      --yt-surface: #f9f9f9;
+      --yt-surface-2: #f2f2f2;
+      --yt-surface-hover: #e5e5e5;
+      --yt-border: rgba(0, 0, 0, 0.1);
+      --yt-text: #0f0f0f;
+      --yt-muted: #606060;
+      --yt-accent: #065fd4;
+      --yt-accent-fg: #ffffff;
+      --yt-chip-active-bg: #0f0f0f;
+      --yt-chip-active-fg: #ffffff;
+      --yt-popover: #ffffff;
+    }
+    .yt-sim {
+      background-color: var(--yt-bg);
+      color: var(--yt-text);
+      border-color: var(--yt-border);
+    }
+    .yt-bg { background-color: var(--yt-bg); }
+    .yt-surface { background-color: var(--yt-surface); }
+    .yt-surface-2 { background-color: var(--yt-surface-2); }
+    .yt-hover:hover { background-color: var(--yt-surface-hover); }
+    .yt-border { border-color: var(--yt-border); }
+    .yt-text { color: var(--yt-text); }
+    .yt-muted { color: var(--yt-muted); }
+    .yt-accent-btn {
+      background-color: var(--yt-accent);
+      color: var(--yt-accent-fg);
+    }
+    .yt-chip-active {
+      background-color: var(--yt-chip-active-bg);
+      color: var(--yt-chip-active-fg);
+    }
+    .yt-popover {
+      background-color: var(--yt-popover);
+      border-color: var(--yt-border);
+      color: var(--yt-text);
+    }
+    .ext-panel[data-yt-theme="dark"] {
+      --ext-bg: #141416;
+      --ext-card: #1e1f23;
+      --ext-hover: #27292e;
+      --ext-border: #2a2c32;
+      --ext-text: #f3f4f6;
+      --ext-muted: #9ca3af;
+      --ext-accent: #3ea6ff;
+      --ext-accent-fg: #0b1220;
+    }
+    .ext-panel[data-yt-theme="light"] {
+      --ext-bg: #ffffff;
+      --ext-card: #f4f5f7;
+      --ext-hover: #e8eaee;
+      --ext-border: #e2e4e9;
+      --ext-text: #111827;
+      --ext-muted: #6b7280;
+      --ext-accent: #065fd4;
+      --ext-accent-fg: #ffffff;
+    }
+    .ext-panel {
+      background-color: var(--ext-bg);
+      color: var(--ext-text);
+      border-color: var(--ext-border);
+    }
+    .ext-card {
+      background-color: var(--ext-card);
+      border-color: var(--ext-border);
+    }
+    .ext-hover:hover { background-color: var(--ext-hover); }
+    .ext-border { border-color: var(--ext-border); }
+    .ext-text { color: var(--ext-text); }
+    .ext-muted { color: var(--ext-muted); }
+    .ext-accent-btn {
+      background-color: var(--ext-accent);
+      color: var(--ext-accent-fg);
+    }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0">
+  <div class="max-w-7xl mx-auto p-4 sm:p-6 space-y-5 min-w-0">
+
+    <!-- Top Control Bar -->
+    <header class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 flex flex-col gap-3">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="w-9 h-9 rounded-lg bg-[#FF0000] text-white flex items-center justify-center shrink-0">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 6h16M4 12h10M4 18h14" />
+              <circle cx="19" cy="12" r="2.5" fill="currentColor" stroke="none" />
+            </svg>
+          </div>
+          <div class="min-w-0">
+            <div class="flex items-center gap-2 flex-wrap">
+              <h1 class="text-base font-semibold text-[var(--foreground)] m-0">TubeShelf — UI/UX 미리보기 시안</h1>
+              <span class="text-xs px-2 py-0.5 rounded-full bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)]">Firefox 애드온 시뮬레이터</span>
+            </div>
+            <p class="text-xs text-[var(--muted-foreground)] mt-0.5 m-0">
+              실제 클릭·검색·테마 전환이 동작하는 인터랙티브 목업입니다. 상단 탭으로 3가지 화면을 확인해 보세요.
+            </p>
+          </div>
+        </div>
+
+        <!-- YouTube Theme Switcher -->
+        <div class="flex items-center gap-1.5 bg-[var(--background)] border border-[var(--border)] rounded-lg p-1 shrink-0">
+          <button id="theme-btn-dark" type="button" onclick="setYtTheme('dark')" class="px-3 py-1.5 rounded-md text-xs font-medium transition-colors">
+            YouTube 다크
+          </button>
+          <button id="theme-btn-light" type="button" onclick="setYtTheme('light')" class="px-3 py-1.5 rounded-md text-xs font-medium transition-colors">
+            YouTube 라이트
+          </button>
+        </div>
+      </div>
+
+      <!-- 3 Main View Tabs -->
+      <nav class="flex items-center gap-2 overflow-x-auto whitespace-nowrap pt-2 border-t border-[var(--card-border)]">
+        <button id="view-tab-1" type="button" onclick="setActiveView(1)" class="px-3.5 py-2 rounded-lg text-xs font-medium transition-colors border">
+          1. 유튜브 사이드바 &amp; 링크 수집
+        </button>
+        <button id="view-tab-2" type="button" onclick="setActiveView(2)" class="px-3.5 py-2 rounded-lg text-xs font-medium transition-colors border">
+          2. 툴바 팝업 (380px)
+        </button>
+        <button id="view-tab-3" type="button" onclick="setActiveView(3)" class="px-3.5 py-2 rounded-lg text-xs font-medium transition-colors border">
+          3. 퀵 런처 (Alt+Y) &amp; 인라인 분류
+        </button>
+      </nav>
+    </header>
+
+    <!-- VIEW 1: YouTube Sidebar & Collector -->
+    <section id="view-1" class="space-y-4 min-w-0">
+      <div class="yt-sim rounded-xl border overflow-hidden shadow-sm" data-yt-theme="dark">
+        <!-- Simulated YouTube Top Header -->
+        <div class="yt-bg border-b yt-border px-4 py-2.5 flex items-center justify-between gap-4">
+          <div class="flex items-center gap-3">
+            <svg class="w-5 h-5 yt-text shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+              <path d="M3 6h18M3 12h18M3 18h18" />
+            </svg>
+            <div class="flex items-center gap-1.5">
+              <span class="inline-flex items-center justify-center w-7 h-5 rounded bg-[#FF0000] text-white text-xs font-bold">▶</span>
+              <span class="font-semibold text-sm yt-text tracking-tight">YouTube</span>
+              <span class="text-xs yt-muted">KR</span>
+            </div>
+          </div>
+          <div class="hidden sm:flex items-center flex-1 max-w-md yt-surface-2 border yt-border rounded-full px-3.5 py-1.5 justify-between">
+            <span class="text-xs yt-text truncate">NotebookLM 활용법 &amp; AI 에이전트</span>
+            <svg class="w-4 h-4 yt-muted shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+              <circle cx="11" cy="11" r="7" />
+              <path d="M20 20l-3.5-3.5" />
+            </svg>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <span class="text-xs px-2.5 py-1 rounded-full yt-surface-2 yt-muted border yt-border">Alt+Y 퀵런처</span>
+            <div class="w-7 h-7 rounded-full bg-[#3EA6FF] text-[#0F0F0F] text-xs font-semibold flex items-center justify-center">나</div>
+          </div>
+        </div>
+
+        <!-- Simulated YouTube Body -->
+        <div class="grid grid-cols-1 md:grid-cols-[240px_1fr] min-w-0">
+          <!-- Left Sidebar -->
+          <aside class="yt-bg border-b md:border-b-0 md:border-r yt-border p-3 space-y-4">
+            <!-- Pinned Favorites Section -->
+            <div class="space-y-1.5">
+              <div class="flex items-center justify-between px-2 py-1">
+                <div class="flex items-center gap-1.5">
+                  <svg class="w-4 h-4 text-[#F59E0B]" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 2.5l2.9 5.88 6.5.94-4.7 4.58 1.1 6.47L12 17.3l-5.8 3.07 1.1-6.47-4.7-4.58 6.5-.94L12 2.5z" />
+                  </svg>
+                  <span class="text-xs font-semibold yt-text">즐겨찾기</span>
+                </div>
+                <span id="v1-fav-count" class="text-xs yt-muted">4</span>
+              </div>
+              <div id="v1-sidebar-favs" class="space-y-0.5"></div>
+            </div>
+
+            <div class="border-t yt-border"></div>
+
+            <!-- Collapsible Categories Section -->
+            <div class="space-y-1.5">
+              <div class="flex items-center justify-between px-2 py-1">
+                <div class="flex items-center gap-1.5">
+                  <svg class="w-4 h-4 yt-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                    <path d="M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2V7z" />
+                  </svg>
+                  <span class="text-xs font-semibold yt-text">카테고리</span>
+                </div>
+                <span class="text-xs yt-muted">폴더 클릭</span>
+              </div>
+              <div id="v1-sidebar-cats" class="space-y-1"></div>
+            </div>
+
+            <div class="border-t yt-border"></div>
+
+            <!-- Native Subscriptions Header (below TubeShelf) -->
+            <div class="space-y-1 opacity-75">
+              <div class="px-2 py-1 text-xs font-semibold yt-muted">기본 구독 메뉴</div>
+              <div class="flex items-center gap-2.5 px-2 py-1.5 rounded-lg yt-hover text-xs yt-text">
+                <svg class="w-4 h-4 yt-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                  <rect x="3" y="7" width="18" height="13" rx="2" />
+                  <path d="M8 3h8M10 11l5 2.5-5 2.5v-5z" />
+                </svg>
+                <span>구독 피드</span>
+              </div>
+              <div class="flex items-center gap-2.5 px-2 py-1.5 rounded-lg yt-hover text-xs yt-text">
+                <svg class="w-4 h-4 yt-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                  <path d="M4 6h16M4 12h16M4 18h10" />
+                </svg>
+                <span>모든 구독 채널 (148)</span>
+              </div>
+            </div>
+          </aside>
+
+          <!-- Main Content Area: Search Results + TubeShelf 1-line Collector Bar -->
+          <main class="yt-bg p-4 space-y-4 min-w-0">
+            <!-- TubeShelf 1-Line Inline Collector Toolbar -->
+            <div class="yt-surface border yt-border rounded-xl px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2.5">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="inline-flex items-center gap-1.5 text-xs font-semibold px-2.5 py-1 rounded-md yt-surface-2 yt-text border yt-border">
+                  <span class="w-2 h-2 rounded-full bg-[#3EA6FF]"></span>
+                  TubeShelf
+                </span>
+                <span id="v1-detected-label" class="text-xs yt-muted">검색 결과 · 링크 수집 준비됨</span>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-2">
+                <button id="v1-btn-shorts" type="button" onclick="toggleV1Shorts()" class="px-2.5 py-1.5 rounded-lg text-xs font-medium border yt-border transition-colors">
+                  Shorts 제외 ✓
+                </button>
+                <button id="v1-btn-select" type="button" onclick="toggleV1SelectMode()" class="px-2.5 py-1.5 rounded-lg text-xs font-medium border yt-border transition-colors">
+                  선택 모드
+                </button>
+                <button id="v1-btn-copy" type="button" onclick="copyV1Links()" class="px-3 py-1.5 rounded-lg text-xs font-semibold yt-accent-btn flex items-center gap-1.5">
+                  <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="9" y="9" width="13" height="13" rx="2" />
+                    <path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1" />
+                  </svg>
+                  <span id="v1-copy-label">링크 복사 (상위 50 · NotebookLM용)</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Video Results List -->
+            <div id="v1-video-list" class="space-y-2.5"></div>
+
+            <!-- Collapsible Clipboard Preview Box -->
+            <div class="yt-surface border yt-border rounded-xl p-3 space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-xs font-semibold yt-text">📋 복사된 NotebookLM 링크 미리보기</span>
+                <span id="v1-preview-count" class="text-xs yt-muted">버튼을 누르면 복사 결과가 여기에 표시됩니다</span>
+              </div>
+              <pre id="v1-clipboard-preview" class="text-xs yt-muted font-mono whitespace-pre-wrap break-all m-0 yt-bg border yt-border rounded-lg p-2.5">https://www.youtube.com/watch?v=k9WqpDWnV2Y
+https://www.youtube.com/watch?v=xR7mQ2Lp9sA</pre>
+            </div>
+          </main>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 2: Toolbar Popup (380px) + Live Output Companion -->
+    <section id="view-2" class="hidden space-y-4 min-w-0">
+      <div class="grid grid-cols-1 lg:grid-cols-[380px_1fr] gap-5 items-start justify-center min-w-0">
+        <!-- 380px Authentic Firefox Extension Popup Frame -->
+        <div class="ext-panel w-full max-w-[380px] mx-auto lg:mx-0 rounded-2xl border shadow-lg overflow-hidden flex flex-col" data-yt-theme="dark">
+          <!-- Popup Header -->
+          <div class="px-4 py-3 border-b ext-border flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <div class="w-6 h-6 rounded-md bg-[#FF0000] text-white flex items-center justify-center text-xs font-bold">▶</div>
+              <span class="text-sm font-semibold ext-text">TubeShelf</span>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <button type="button" onclick="showToast('구독 채널 148개 동기화 완료 (미분류 4개)')" class="p-1.5 rounded-lg ext-hover ext-muted" title="구독 동기화">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                  <path d="M21 12a9 9 0 00-15.5-6.36L3 8m0-5v5h5M3 12a9 9 0 0015.5 6.36L21 16m0 5v-5h-5" />
+                </svg>
+              </button>
+              <button type="button" onclick="showToast('JSON 백업 파일 내보내기 준비 완료')" class="p-1.5 rounded-lg ext-hover ext-muted" title="JSON 백업/설정">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                  <path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2" />
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- Search Box -->
+          <div class="p-3 pb-2">
+            <div class="ext-card border rounded-lg px-3 py-2 flex items-center gap-2">
+              <svg class="w-4 h-4 ext-muted shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                <circle cx="11" cy="11" r="7" />
+                <path d="M20 20l-3.5-3.5" />
+              </svg>
+              <input id="popup-search-input" type="text" oninput="renderPopup()" placeholder="채널 검색 (초성 지원: ㄱㅂ, ㄴㅁ)..." class="bg-transparent border-0 outline-none w-full text-xs ext-text placeholder:opacity-60" />
+            </div>
+          </div>
+
+          <!-- 3 Segmented Tabs -->
+          <div class="px-3 pb-2">
+            <div class="ext-card border rounded-lg p-1 grid grid-cols-3 gap-1">
+              <button id="ptab-fav" type="button" onclick="setPopupTab('fav')" class="py-1.5 rounded-md text-xs font-medium transition-colors">★ 즐겨찾기</button>
+              <button id="ptab-cat" type="button" onclick="setPopupTab('cat')" class="py-1.5 rounded-md text-xs font-medium transition-colors">📁 카테고리</button>
+              <button id="ptab-link" type="button" onclick="setPopupTab('link')" class="py-1.5 rounded-md text-xs font-medium transition-colors">📋 링크 수집</button>
+            </div>
+          </div>
+
+          <!-- Popup Tab Content -->
+          <div id="popup-body" class="px-3 py-2 space-y-2 min-h-[340px] max-h-[390px] overflow-y-auto"></div>
+
+          <!-- Bottom Status Bar -->
+          <div class="px-4 py-2.5 border-t ext-border flex items-center justify-between text-xs ext-muted">
+            <span id="popup-footer-stats">구독 148개 · 미분류 4개</span>
+            <button type="button" onclick="showToast('/feed/channels에서 구독 목록을 스캔합니다')" class="px-2.5 py-1 rounded-md ext-card border font-medium ext-text ext-hover">
+              동기화
+            </button>
+          </div>
+        </div>
+
+        <!-- Live Clipboard Output Companion Card -->
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3 min-w-0">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-[var(--card-border)]">
+            <div>
+              <h2 class="text-sm font-semibold text-[var(--foreground)] m-0">실시간 복사 결과 &amp; NotebookLM 가이드</h2>
+              <p class="text-xs text-[var(--muted-foreground)] mt-0.5 m-0">
+                좌측 팝업(380px)에서 채널 RSS 복사 버튼이나 50개 분할 복사 버튼을 눌러보세요.
+              </p>
+            </div>
+            <span id="v2-output-badge" class="text-xs px-2.5 py-1 rounded-full bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)]">
+              대기 중
+            </span>
+          </div>
+
+          <pre id="v2-clipboard-output" class="text-xs font-mono bg-[var(--background)] border border-[var(--border)] rounded-lg p-3 whitespace-pre-wrap break-all text-[var(--foreground)] m-0 min-h-[220px]">https://www.youtube.com/watch?v=k9WqpDWnV2Y
+https://www.youtube.com/watch?v=xR7mQ2Lp9sA
+https://www.youtube.com/watch?v=mP4zT8Qr1wE
+https://www.youtube.com/watch?v=vL2nK6Hs8dC</pre>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
+            <div class="p-3 rounded-lg bg-[var(--background)] border border-[var(--border)]">
+              <div class="font-semibold text-[var(--foreground)] mb-1">NotebookLM 50개 분할 복사</div>
+              <div class="text-[var(--muted-foreground)]">무료 요금제(노트북당 최대 50소스)에 맞춰 1~50, 51~100 단위로 끊어 복사할 수 있습니다.</div>
+            </div>
+            <div class="p-3 rounded-lg bg-[var(--background)] border border-[var(--border)]">
+              <div class="font-semibold text-[var(--foreground)] mb-1">추적 파라미터 자동 제거</div>
+              <div class="text-[var(--muted-foreground)]"><code>&amp;pp=</code>, <code>&amp;t=</code> 등을 제거해 깔끔한 <code>watch?v=ID</code>만 추출합니다.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 3: Alt+Y Quick Launcher & Inline Channel Classification -->
+    <section id="view-3" class="hidden space-y-4 min-w-0">
+      <div class="yt-sim rounded-xl border p-4 sm:p-6 space-y-6" data-yt-theme="dark">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start">
+
+          <!-- Left: Alt+Y Quick Launcher (Command Palette) -->
+          <div class="space-y-2.5 min-w-0">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-semibold yt-text">A. 단축키 퀵 런처 (Alt+Y)</span>
+              <span class="text-xs yt-muted">어느 탭에서나 초성 검색 후 Enter로 이동</span>
+            </div>
+
+            <div class="ext-panel rounded-2xl border shadow-xl overflow-hidden" data-yt-theme="dark">
+              <!-- Palette Input -->
+              <div class="px-4 py-3 border-b ext-border flex items-center gap-2.5">
+                <svg class="w-4 h-4 ext-muted shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <circle cx="11" cy="11" r="7" />
+                  <path d="M20 20l-3.5-3.5" />
+                </svg>
+                <input id="launcher-input" type="text" value="ㄱㅂ" oninput="renderLauncher()" placeholder="채널명 또는 초성 입력 (예: ㄱㅂ, ㄴㅁ, ㅇㄷ)..." class="bg-transparent border-0 outline-none w-full text-sm ext-text" />
+                <span class="text-xs px-2 py-0.5 rounded ext-card border ext-muted shrink-0">Alt+Y</span>
+              </div>
+
+              <!-- Quick Preset Chips -->
+              <div class="px-4 py-2 border-b ext-border flex items-center gap-1.5 flex-wrap text-xs">
+                <span class="ext-muted">테스트 입력:</span>
+                <button type="button" onclick="setLauncherQuery('ㄱㅂ')" class="px-2 py-0.5 rounded ext-card border ext-text ext-hover">ㄱㅂ</button>
+                <button type="button" onclick="setLauncherQuery('ㄴㅁ')" class="px-2 py-0.5 rounded ext-card border ext-text ext-hover">ㄴㅁ</button>
+                <button type="button" onclick="setLauncherQuery('ㅇㄷ')" class="px-2 py-0.5 rounded ext-card border ext-text ext-hover">ㅇㄷ</button>
+                <button type="button" onclick="setLauncherQuery('')" class="px-2 py-0.5 rounded ext-card border ext-text ext-hover">전체</button>
+              </div>
+
+              <!-- Launcher Results -->
+              <div id="launcher-results" class="p-2 space-y-1 max-h-[260px] overflow-y-auto"></div>
+
+              <!-- Keyboard Hints Footer -->
+              <div class="px-4 py-2.5 border-t ext-border flex flex-wrap items-center justify-between gap-2 text-xs ext-muted">
+                <span>↑↓ 이동 · Enter 채널 열기</span>
+                <span>S 즐겨찾기 · C 최신 링크(RSS) 복사</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Channel Header Inline Buttons + Floating Checklist Popover -->
+          <div class="space-y-2.5 min-w-0">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-semibold yt-text">B. 채널/영상 페이지 인라인 분류 버튼</span>
+              <span class="text-xs yt-muted">구독중 버튼 옆 네이티브 스타일 통합</span>
+            </div>
+
+            <div class="yt-surface border yt-border rounded-2xl p-4 sm:p-5 space-y-4">
+              <!-- Channel Header Mock -->
+              <div class="flex flex-wrap items-center gap-4">
+                <div class="w-14 h-14 rounded-full bg-[#3EA6FF] text-[#0F0F0F] text-lg font-bold flex items-center justify-center shrink-0">노</div>
+                <div class="min-w-0 flex-1">
+                  <div class="text-base font-bold yt-text">노마드 코더 Nomad Coders</div>
+                  <div class="text-xs yt-muted">@nomadcoders · 구독자 58만명 · 동영상 412개</div>
+
+                  <!-- Native Subscribe Pill + TubeShelf Pills -->
+                  <div class="mt-3 flex flex-wrap items-center gap-2 relative">
+                    <span class="px-3.5 py-1.5 rounded-full text-xs font-medium yt-surface-2 yt-text border yt-border">
+                      구독중 ✓
+                    </span>
+
+                    <button id="inline-star-btn" type="button" onclick="toggleInlineNomadFav()" class="px-3 py-1.5 rounded-full text-xs font-medium yt-surface-2 yt-hover border yt-border flex items-center gap-1.5">
+                      <span id="inline-star-icon" class="text-[#F59E0B]">★</span>
+                      <span class="yt-text">즐겨찾기</span>
+                    </button>
+
+                    <button type="button" onclick="toggleInlinePopover()" class="px-3 py-1.5 rounded-full text-xs font-medium yt-surface-2 yt-hover border yt-border flex items-center gap-1.5 yt-text">
+                      <span>📁 분류</span>
+                      <span id="inline-cat-count" class="px-1.5 py-0.2 rounded-full yt-accent-btn text-xs font-semibold">1</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Floating Checklist Popover -->
+              <div id="inline-popover" class="yt-popover border rounded-xl p-3.5 shadow-lg space-y-2.5 max-w-xs ml-auto">
+                <div class="flex items-center justify-between pb-2 border-b yt-border">
+                  <span class="text-xs font-semibold yt-text">노마드 코더 분류 지정</span>
+                  <span class="text-xs yt-muted">다중 선택 가능</span>
+                </div>
+                <div id="inline-popover-list" class="space-y-1.5"></div>
+                <div class="pt-2 border-t yt-border flex items-center gap-1.5">
+                  <input id="inline-new-cat" type="text" placeholder="새 카테고리 이름..." class="flex-1 min-w-0 yt-surface-2 border yt-border rounded-lg px-2.5 py-1.5 text-xs yt-text outline-none" />
+                  <button type="button" onclick="addInlineCategory()" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold yt-accent-btn shrink-0">+ 추가</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="hidden fixed bottom-5 right-5 z-50 px-4 py-2.5 rounded-xl bg-[var(--card)] text-[var(--foreground)] border border-[var(--border)] shadow-lg text-xs font-medium"></div>
+  </div>
+
+  <script>
+    const CHOSUNG = ['ㄱ','ㄲ','ㄴ','ㄷ','ㄸ','ㄹ','ㅁ','ㅂ','ㅃ','ㅅ','ㅆ','ㅇ','ㅈ','ㅉ','ㅊ','ㅋ','ㅌ','ㅍ','ㅎ'];
+    function getChosung(str) {
+      let out = '';
+      for (const ch of str) {
+        const code = ch.charCodeAt(0) - 0xac00;
+        if (code >= 0 && code <= 11171) {
+          out += CHOSUNG[Math.floor(code / 588)];
+        } else {
+          out += ch.toLowerCase();
+        }
+      }
+      return out;
+    }
+    function matchesQuery(text, query) {
+      const q = query.trim().toLowerCase();
+      if (!q) return true;
+      return text.toLowerCase().includes(q) || getChosung(text).includes(q);
+    }
+
+    const state = {
+      ytTheme: 'dark',
+      activeView: 1,
+      popupTab: 'fav',
+      v1ExcludeShorts: true,
+      v1SelectMode: false,
+      v2ExcludeShorts: true,
+      v2ExcludeAds: true,
+      v2ExcludeLive: true,
+      v2Format: 'url',
+      catFilterMode: 'all',
+      launcherSelectedIdx: 0,
+      inlinePopoverOpen: true,
+      categories: [
+        { id: 'dev', name: '개발 · AI', color: '#3EA6FF', expanded: true },
+        { id: 'sci', name: '과학 · 지식', color: '#34D399', expanded: false },
+        { id: 'music', name: '음악 · 작업용', color: '#A78BFA', expanded: false },
+        { id: 'econ', name: '경제 · 시사', color: '#F59E0B', expanded: false }
+      ],
+      channels: [
+        { id: 'ch1', name: '노마드 코더', handle: '@nomadcoders', initial: '노', color: '#3EA6FF', fav: true, cats: ['dev'], latestUrls: ['https://www.youtube.com/watch?v=k9WqpDWnV2Y', 'https://www.youtube.com/watch?v=nM4xR9Qp2Ls', 'https://www.youtube.com/watch?v=aP8wT3Km7Vc'] },
+        { id: 'ch2', name: '조코딩', handle: '@jocoding', initial: '조', color: '#60A5FA', fav: true, cats: ['dev'], latestUrls: ['https://www.youtube.com/watch?v=xR7mQ2Lp9sA', 'https://www.youtube.com/watch?v=qW3eR5Ty8Ui'] },
+        { id: 'ch3', name: '개발바닥', handle: '@devbadak', initial: '개', color: '#38BDF8', fav: false, cats: ['dev'], latestUrls: ['https://www.youtube.com/watch?v=dV4bK9Ln2Xp'] },
+        { id: 'ch4', name: '코딩애플', handle: '@codingapple', initial: '코', color: '#818CF8', fav: false, cats: ['dev'], latestUrls: ['https://www.youtube.com/watch?v=cA7pL3Mn6Qw'] },
+        { id: 'ch5', name: '안될과학', handle: '@unrealscience', initial: '안', color: '#34D399', fav: true, cats: ['sci'], latestUrls: ['https://www.youtube.com/watch?v=mP4zT8Qr1wE', 'https://www.youtube.com/watch?v=sC2vN8Jk4Lp'] },
+        { id: 'ch6', name: '슈카월드', handle: '@syukaworld', initial: '슈', color: '#F59E0B', fav: true, cats: ['econ'], latestUrls: ['https://www.youtube.com/watch?v=vL2nK6Hs8dC'] },
+        { id: 'ch7', name: 'Lofi Girl', handle: '@LofiGirl', initial: 'L', color: '#A78BFA', fav: false, cats: ['music'], latestUrls: ['https://www.youtube.com/watch?v=jfKfPfyJRdk'] },
+        { id: 'ch8', name: '신규 구독 채널 A', handle: '@newchannelA', initial: '신', color: '#9CA3AF', fav: false, cats: [], latestUrls: ['https://www.youtube.com/watch?v=new12345678'] }
+      ],
+      videos: [
+        { id: 'k9WqpDWnV2Y', title: 'NotebookLM으로 유튜브 영상 50개 한 번에 분석하는 실전 워크플로우', channel: '노마드 코더', views: '14만회', ago: '2일 전', duration: '18:24', isShort: false, isLive: false, checked: true },
+        { id: 'xR7mQ2Lp9sA', title: 'AI 에이전트 시대, 개발자가 지금 당장 자동화해야 할 5가지', channel: '조코딩', views: '9.8만회', ago: '4일 전', duration: '14:10', isShort: false, isLive: false, checked: true },
+        { id: 'sh99Short01', title: '[Shorts] 1분 만에 끝내는 검색 링크 정리 팁', channel: '코딩애플', views: '21만회', ago: '1일 전', duration: '0:58', isShort: true, isLive: false, checked: false },
+        { id: 'mP4zT8Qr1wE', title: '양자컴퓨터와 AI가 만날 때 벌어지는 일 (논문 리뷰)', channel: '안될과학', views: '32만회', ago: '5일 전', duration: '26:45', isShort: false, isLive: false, checked: true },
+        { id: 'vL2nK6Hs8dC', title: '2026년 빅테크 AI 인프라 투자 경쟁 정리', channel: '슈카월드', views: '45만회', ago: '1주 전', duration: '31:12', isShort: false, isLive: false, checked: true },
+        { id: 'lv88Live002', title: '[라이브] 주말 코딩 Q&A 및 오픈소스 리뷰', channel: '개발바닥', views: '1.2천명 시청', ago: '스트리밍 중', duration: 'LIVE', isShort: false, isLive: true, checked: false }
+      ]
+    };
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.add('hidden'), 2400);
+    }
+
+    function setYtTheme(theme) {
+      state.ytTheme = theme;
+      document.querySelectorAll('.yt-sim, .ext-panel').forEach((el) => {
+        el.setAttribute('data-yt-theme', theme);
+      });
+      const darkBtn = document.getElementById('theme-btn-dark');
+      const lightBtn = document.getElementById('theme-btn-light');
+      if (theme === 'dark') {
+        darkBtn.className = 'px-3 py-1.5 rounded-md text-xs font-medium bg-[var(--primary)] text-[var(--primary-foreground)]';
+        lightBtn.className = 'px-3 py-1.5 rounded-md text-xs font-medium text-[var(--muted-foreground)]';
+      } else {
+        lightBtn.className = 'px-3 py-1.5 rounded-md text-xs font-medium bg-[var(--primary)] text-[var(--primary-foreground)]';
+        darkBtn.className = 'px-3 py-1.5 rounded-md text-xs font-medium text-[var(--muted-foreground)]';
+      }
+    }
+
+    function setActiveView(num) {
+      state.activeView = num;
+      [1, 2, 3].forEach((i) => {
+        document.getElementById('view-' + i).classList.toggle('hidden', i !== num);
+        const btn = document.getElementById('view-tab-' + i);
+        if (i === num) {
+          btn.className = 'px-3.5 py-2 rounded-lg text-xs font-semibold border border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)]';
+        } else {
+          btn.className = 'px-3.5 py-2 rounded-lg text-xs font-medium border border-[var(--border)] bg-[var(--background)] text-[var(--muted-foreground)]';
+        }
+      });
+    }
+
+    function formatVideoList(videos, format) {
+      return videos.map((v) => {
+        const url = 'https://www.youtube.com/watch?v=' + v.id;
+        if (format === 'title') return v.title + '\n' + url;
+        if (format === 'md') return '- [' + v.title + '](' + url + ')';
+        return url;
+      }).join('\n');
+    }
+
+    // --- VIEW 1 RENDERING ---
+    function toggleCategoryExpand(catId) {
+      const cat = state.categories.find((c) => c.id === catId);
+      if (cat) {
+        cat.expanded = !cat.expanded;
+        renderView1();
+      }
+    }
+
+    function toggleV1Shorts() {
+      state.v1ExcludeShorts = !state.v1ExcludeShorts;
+      renderView1();
+    }
+
+    function toggleV1SelectMode() {
+      state.v1SelectMode = !state.v1SelectMode;
+      renderView1();
+    }
+
+    function toggleVideoChecked(id) {
+      const v = state.videos.find((item) => item.id === id);
+      if (v) {
+        v.checked = !v.checked;
+        renderView1();
+        if (state.popupTab === 'link') renderPopup();
+      }
+    }
+
+    function copyV1Links() {
+      let pool = state.videos.filter((v) => !(state.v1ExcludeShorts && v.isShort));
+      if (state.v1SelectMode) {
+        pool = pool.filter((v) => v.checked);
+      }
+      const text = formatVideoList(pool, 'url');
+      document.getElementById('v1-clipboard-preview').textContent = text || '(선택된 영상이 없습니다)';
+      document.getElementById('v1-preview-count').textContent = pool.length + '개 링크 복사됨 (NotebookLM 형식)';
+      showToast(pool.length + '개 유튜브 링크를 클립보드 형식으로 준비했습니다');
+    }
+
+    function renderView1() {
+      // Sidebar Favorites
+      const favs = state.channels.filter((c) => c.fav);
+      document.getElementById('v1-fav-count').textContent = String(favs.length);
+      document.getElementById('v1-sidebar-favs').innerHTML = favs.map((c) => `
+        <div class="flex items-center justify-between gap-2 px-2 py-1.5 rounded-lg yt-hover cursor-pointer" onclick="showToast('${c.name} 채널로 이동')">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <span class="w-6 h-6 rounded-full text-xs font-bold flex items-center justify-center shrink-0 text-[#0F0F0F]" style="background:${c.color}">${c.initial}</span>
+            <span class="text-xs yt-text truncate">${c.name}</span>
+          </div>
+          <span class="text-xs text-[#F59E0B] shrink-0">★</span>
+        </div>
+      `).join('');
+
+      // Sidebar Categories + Uncategorized
+      const uncatCount = state.channels.filter((c) => c.cats.length === 0).length;
+      const catsHtml = state.categories.map((cat) => {
+        const members = state.channels.filter((c) => c.cats.includes(cat.id));
+        const chevron = cat.expanded ? '▾' : '▸';
+        const rows = cat.expanded ? members.map((m) => `
+          <div class="flex items-center gap-2 pl-6 pr-2 py-1 rounded-md yt-hover text-xs yt-muted cursor-pointer" onclick="showToast('${m.name} 채널 열기')">
+            <span class="w-4 h-4 rounded-full text-xs font-semibold flex items-center justify-center shrink-0 text-[#0F0F0F]" style="background:${m.color}">${m.initial}</span>
+            <span class="truncate yt-text">${m.name}</span>
+          </div>
+        `).join('') : '';
+        return `
+          <div>
+            <button type="button" onclick="toggleCategoryExpand('${cat.id}')" class="w-full flex items-center justify-between px-2 py-1.5 rounded-lg yt-hover text-left">
+              <span class="flex items-center gap-2 min-w-0">
+                <span class="text-xs yt-muted">${chevron}</span>
+                <span class="w-2 h-2 rounded-full shrink-0" style="background:${cat.color}"></span>
+                <span class="text-xs yt-text truncate">${cat.name}</span>
+              </span>
+              <span class="text-xs yt-muted shrink-0">${members.length}</span>
+            </button>
+            ${rows}
+          </div>
+        `;
+      }).join('') + `
+        <div class="flex items-center justify-between px-2 py-1.5 rounded-lg yt-hover text-xs yt-muted cursor-pointer" onclick="setActiveView(2); setPopupTab('cat');">
+          <span class="flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-[#6B7280]"></span>
+            <span>미분류 채널</span>
+          </span>
+          <span class="px-1.5 py-0.5 rounded yt-surface-2 text-xs">${uncatCount}</span>
+        </div>
+      `;
+      document.getElementById('v1-sidebar-cats').innerHTML = catsHtml;
+
+      // Toolbar Buttons
+      const btnShorts = document.getElementById('v1-btn-shorts');
+      btnShorts.className = state.v1ExcludeShorts
+        ? 'px-2.5 py-1.5 rounded-lg text-xs font-medium border yt-border yt-chip-active'
+        : 'px-2.5 py-1.5 rounded-lg text-xs font-medium border yt-border yt-surface-2 yt-text';
+      btnShorts.textContent = state.v1ExcludeShorts ? 'Shorts 제외 ✓' : 'Shorts 포함';
+
+      const btnSelect = document.getElementById('v1-btn-select');
+      btnSelect.className = state.v1SelectMode
+        ? 'px-2.5 py-1.5 rounded-lg text-xs font-medium border yt-border yt-chip-active'
+        : 'px-2.5 py-1.5 rounded-lg text-xs font-medium border yt-border yt-surface-2 yt-text';
+
+      const visibleVideos = state.videos.filter((v) => !(state.v1ExcludeShorts && v.isShort));
+      const checkedCount = visibleVideos.filter((v) => v.checked).length;
+      document.getElementById('v1-copy-label').textContent = state.v1SelectMode
+        ? '선택 복사 (' + checkedCount + '개 · NotebookLM용)'
+        : '링크 복사 (상위 50 · NotebookLM용)';
+
+      document.getElementById('v1-video-list').innerHTML = visibleVideos.map((v) => `
+        <div class="yt-surface border yt-border rounded-xl p-3 flex items-start gap-3">
+          ${state.v1SelectMode ? `
+            <input type="checkbox" ${v.checked ? 'checked' : ''} onchange="toggleVideoChecked('${v.id}')" class="mt-1.5 w-4 h-4 accent-[#3EA6FF] cursor-pointer shrink-0" />
+          ` : ''}
+          <div class="w-32 sm:w-40 aspect-video rounded-lg yt-surface-2 border yt-border flex flex-col justify-between p-2 shrink-0">
+            <span class="text-xs px-1.5 py-0.5 rounded bg-black/60 text-white self-start">${v.isShort ? 'Shorts' : v.isLive ? 'LIVE' : 'HD'}</span>
+            <span class="text-xs px-1.5 py-0.5 rounded bg-black/75 text-white self-end font-mono">${v.duration}</span>
+          </div>
+          <div class="min-w-0 flex-1 space-y-1">
+            <div class="text-sm font-medium yt-text leading-snug">${v.title}</div>
+            <div class="text-xs yt-muted">${v.channel} · 조회수 ${v.views} · ${v.ago}</div>
+            <div class="text-xs font-mono yt-muted truncate">youtube.com/watch?v=${v.id}</div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // --- VIEW 2 RENDERING (POPUP) ---
+    function setPopupTab(tab) {
+      state.popupTab = tab;
+      ['fav', 'cat', 'link'].forEach((t) => {
+        const el = document.getElementById('ptab-' + t);
+        if (t === tab) {
+          el.className = 'py-1.5 rounded-md text-xs font-semibold ext-accent-btn';
+        } else {
+          el.className = 'py-1.5 rounded-md text-xs font-medium ext-muted ext-hover';
+        }
+      });
+      renderPopup();
+    }
+
+    function toggleChannelFav(chId) {
+      const ch = state.channels.find((c) => c.id === chId);
+      if (!ch) return;
+      ch.fav = !ch.fav;
+      renderView1();
+      renderPopup();
+      renderLauncher();
+      renderView3Inline();
+      showToast(ch.fav ? ch.name + ' 즐겨찾기 추가됨' : ch.name + ' 즐겨찾기 해제됨');
+    }
+
+    function copyChannelRss(chId) {
+      const ch = state.channels.find((c) => c.id === chId);
+      if (!ch) return;
+      const output = ch.latestUrls.join('\n');
+      document.getElementById('v2-clipboard-output').textContent = output;
+      document.getElementById('v2-output-badge').textContent = ch.name + ' 최신 RSS ' + ch.latestUrls.length + '개 복사됨';
+      showToast(ch.name + ' 최신 영상 링크 복사됨');
+    }
+
+    function copyV2Chunk(mode) {
+      const filtered = state.videos.filter((v) => {
+        if (state.v2ExcludeShorts && v.isShort) return false;
+        if (state.v2ExcludeLive && v.isLive) return false;
+        return true;
+      });
+      let target = filtered;
+      let label = '전체';
+      if (mode === 'top10') { target = filtered.slice(0, 10); label = '상위 10개 프리셋'; }
+      else if (mode === 'top20') { target = filtered.slice(0, 20); label = '상위 20개 프리셋'; }
+      else if (mode === 'chunk1') { target = filtered.slice(0, 50); label = '1~50개 묶음 (NotebookLM 1차)'; }
+      else if (mode === 'chunk2') { target = filtered.slice(0, 2); label = '51~62개 묶음 (시뮬레이션)'; }
+
+      const text = formatVideoList(target, state.v2Format);
+      document.getElementById('v2-clipboard-output').textContent = text;
+      document.getElementById('v2-output-badge').textContent = label + ' · ' + state.v2Format.toUpperCase();
+      showToast(label + ' 복사 완료');
+    }
+
+    function addPopupCategory() {
+      const input = document.getElementById('popup-new-cat');
+      const val = input ? input.value.trim() : '';
+      if (!val) return;
+      state.categories.push({ id: 'cat_' + Date.now(), name: val, color: '#60A5FA', expanded: false });
+      renderView1();
+      renderPopup();
+      renderView3Inline();
+      showToast('카테고리 "' + val + '" 추가됨');
+    }
+
+    function renderPopup() {
+      const query = document.getElementById('popup-search-input').value;
+      const body = document.getElementById('popup-body');
+      const uncatCount = state.channels.filter((c) => c.cats.length === 0).length;
+      document.getElementById('popup-footer-stats').textContent = '구독 ' + state.channels.length + '개 · 미분류 ' + uncatCount + '개';
+
+      if (state.popupTab === 'fav') {
+        const list = state.channels.filter((c) => c.fav && matchesQuery(c.name, query));
+        body.innerHTML = list.length ? list.map((c) => {
+          const pills = c.cats.map((cid) => {
+            const cat = state.categories.find((x) => x.id === cid);
+            return cat ? `<span class="text-xs px-1.5 py-0.5 rounded ext-bg border ext-border ext-muted">${cat.name}</span>` : '';
+          }).join('');
+          return `
+            <div class="ext-card border rounded-xl px-3 py-2.5 flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="w-7 h-7 rounded-full text-xs font-bold flex items-center justify-center shrink-0 text-[#0F0F0F]" style="background:${c.color}">${c.initial}</span>
+                <div class="min-w-0">
+                  <div class="text-xs font-semibold ext-text truncate">${c.name}</div>
+                  <div class="flex items-center gap-1 mt-0.5 flex-wrap">${pills}</div>
+                </div>
+              </div>
+              <div class="flex items-center gap-1 shrink-0">
+                <button type="button" onclick="copyChannelRss('${c.id}')" class="px-2 py-1 rounded-md ext-bg border ext-border text-xs ext-muted ext-hover" title="최신 RSS 링크 복사">RSS</button>
+                <button type="button" onclick="toggleChannelFav('${c.id}')" class="p-1 text-sm text-[#F59E0B]" title="즐겨찾기 토글">★</button>
+              </div>
+            </div>
+          `;
+        }).join('') : `<div class="text-xs ext-muted text-center py-8">검색 결과와 일치하는 즐겨찾기 채널이 없습니다.</div>`;
+      } else if (state.popupTab === 'cat') {
+        const filterChips = `
+          <div class="flex items-center gap-1.5 pb-1">
+            <button type="button" onclick="state.catFilterMode='all'; renderPopup();" class="px-2.5 py-1 rounded-md text-xs border ext-border ${state.catFilterMode === 'all' ? 'ext-accent-btn font-semibold' : 'ext-card ext-muted'}">전체 카테고리</button>
+            <button type="button" onclick="state.catFilterMode='uncat'; renderPopup();" class="px-2.5 py-1 rounded-md text-xs border ext-border ${state.catFilterMode === 'uncat' ? 'ext-accent-btn font-semibold' : 'ext-card ext-muted'}">미분류 (${uncatCount})</button>
+          </div>
+        `;
+        if (state.catFilterMode === 'uncat') {
+          const uncats = state.channels.filter((c) => c.cats.length === 0 && matchesQuery(c.name, query));
+          body.innerHTML = filterChips + uncats.map((c) => `
+            <div class="ext-card border rounded-xl px-3 py-2.5 flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="w-7 h-7 rounded-full text-xs font-bold flex items-center justify-center shrink-0 text-[#0F0F0F]" style="background:${c.color}">${c.initial}</span>
+                <div class="min-w-0">
+                  <div class="text-xs font-semibold ext-text truncate">${c.name}</div>
+                  <div class="text-xs ext-muted">${c.handle}</div>
+                </div>
+              </div>
+              <button type="button" onclick="cAssignFirst('${c.id}')" class="px-2.5 py-1 rounded-md text-xs ext-accent-btn font-medium shrink-0">개발·AI 넣기</button>
+            </div>
+          `).join('');
+        } else {
+          const catRows = state.categories.map((cat) => {
+            const members = state.channels.filter((c) => c.cats.includes(cat.id) && matchesQuery(c.name, query));
+            return `
+              <div class="ext-card border rounded-xl p-2.5 space-y-1.5">
+                <div class="flex items-center justify-between">
+                  <div class="flex items-center gap-2">
+                    <span class="w-2.5 h-2.5 rounded-full" style="background:${cat.color}"></span>
+                    <span class="text-xs font-semibold ext-text">${cat.name}</span>
+                  </div>
+                  <span class="text-xs ext-muted">${members.length}개</span>
+                </div>
+                <div class="flex flex-wrap gap-1">
+                  ${members.map((m) => `<span class="text-xs px-2 py-0.5 rounded-md ext-bg border ext-border ext-muted">${m.name}</span>`).join('') || '<span class="text-xs ext-muted">채널 없음</span>'}
+                </div>
+              </div>
+            `;
+          }).join('');
+          const addRow = `
+            <div class="flex items-center gap-1.5 pt-1">
+              <input id="popup-new-cat" type="text" placeholder="새 카테고리 이름..." class="flex-1 min-w-0 ext-card border rounded-lg px-2.5 py-1.5 text-xs ext-text outline-none" />
+              <button type="button" onclick="addPopupCategory()" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold ext-accent-btn shrink-0">+ 추가</button>
+            </div>
+          `;
+          body.innerHTML = filterChips + catRows + addRow;
+        }
+      } else {
+        // Link collector tab
+        const filtered = state.videos.filter((v) => {
+          if (state.v2ExcludeShorts && v.isShort) return false;
+          if (state.v2ExcludeLive && v.isLive) return false;
+          return matchesQuery(v.title + ' ' + v.channel, query);
+        });
+        body.innerHTML = `
+          <div class="ext-card border rounded-lg px-3 py-2 flex items-center justify-between text-xs">
+            <span class="ext-text font-medium">현재 페이지: YouTube 검색 결과</span>
+            <span class="ext-muted">62개 감지</span>
+          </div>
+          <div class="flex flex-wrap gap-1.5 text-xs">
+            <button type="button" onclick="state.v2ExcludeShorts=!state.v2ExcludeShorts; renderPopup();" class="px-2 py-1 rounded-md border ext-border ${state.v2ExcludeShorts ? 'ext-accent-btn font-semibold' : 'ext-card ext-muted'}">Shorts 제외 ${state.v2ExcludeShorts ? '✓' : ''}</button>
+            <button type="button" onclick="state.v2ExcludeAds=!state.v2ExcludeAds; renderPopup();" class="px-2 py-1 rounded-md border ext-border ${state.v2ExcludeAds ? 'ext-accent-btn font-semibold' : 'ext-card ext-muted'}">광고 제외 ${state.v2ExcludeAds ? '✓' : ''}</button>
+            <button type="button" onclick="state.v2ExcludeLive=!state.v2ExcludeLive; renderPopup();" class="px-2 py-1 rounded-md border ext-border ${state.v2ExcludeLive ? 'ext-accent-btn font-semibold' : 'ext-card ext-muted'}">라이브 제외 ${state.v2ExcludeLive ? '✓' : ''}</button>
+          </div>
+          <div class="ext-card border rounded-lg p-1 grid grid-cols-3 gap-1 text-xs">
+            <button type="button" onclick="state.v2Format='url'; renderPopup();" class="py-1 rounded ${state.v2Format === 'url' ? 'ext-accent-btn font-semibold' : 'ext-muted'}">URL만</button>
+            <button type="button" onclick="state.v2Format='title'; renderPopup();" class="py-1 rounded ${state.v2Format === 'title' ? 'ext-accent-btn font-semibold' : 'ext-muted'}">제목+URL</button>
+            <button type="button" onclick="state.v2Format='md'; renderPopup();" class="py-1 rounded ${state.v2Format === 'md' ? 'ext-accent-btn font-semibold' : 'ext-muted'}">Markdown</button>
+          </div>
+          <div class="grid grid-cols-2 gap-1.5 text-xs">
+            <button type="button" onclick="copyV2Chunk('top10')" class="py-1.5 px-2 rounded-lg ext-card border ext-text ext-hover">상위 10개 복사</button>
+            <button type="button" onclick="copyV2Chunk('top20')" class="py-1.5 px-2 rounded-lg ext-card border ext-text ext-hover">상위 20개 복사</button>
+            <button type="button" onclick="copyV2Chunk('chunk1')" class="py-1.5 px-2 rounded-lg ext-accent-btn font-semibold">1~50개 복사 (NotebookLM)</button>
+            <button type="button" onclick="copyV2Chunk('chunk2')" class="py-1.5 px-2 rounded-lg ext-card border ext-text ext-hover">51~62개 복사</button>
+          </div>
+          <div class="space-y-1.5 pt-1">
+            ${filtered.map((v) => `
+              <label class="ext-card border rounded-lg px-2.5 py-2 flex items-start gap-2 cursor-pointer">
+                <input type="checkbox" ${v.checked ? 'checked' : ''} onchange="toggleVideoChecked('${v.id}')" class="mt-0.5 accent-[#3EA6FF]" />
+                <div class="min-w-0">
+                  <div class="text-xs ext-text truncate">${v.title}</div>
+                  <div class="text-xs font-mono ext-muted truncate">youtube.com/watch?v=${v.id}</div>
+                </div>
+              </label>
+            `).join('')}
+          </div>
+        `;
+      }
+    }
+
+    function cAssignFirst(chId) {
+      const ch = state.channels.find((c) => c.id === chId);
+      if (ch && !ch.cats.includes('dev')) {
+        ch.cats.push('dev');
+        renderView1();
+        renderPopup();
+        showToast(ch.name + ' → 개발 · AI로 분류됨');
+      }
+    }
+
+    // --- VIEW 3 RENDERING ---
+    function setLauncherQuery(q) {
+      document.getElementById('launcher-input').value = q;
+      state.launcherSelectedIdx = 0;
+      renderLauncher();
+    }
+
+    function renderLauncher() {
+      const q = document.getElementById('launcher-input').value;
+      const matches = state.channels.filter((c) => matchesQuery(c.name + ' ' + c.handle, q));
+      if (state.launcherSelectedIdx >= matches.length) state.launcherSelectedIdx = 0;
+      const el = document.getElementById('launcher-results');
+      if (!matches.length) {
+        el.innerHTML = `<div class="text-xs ext-muted text-center py-6">일치하는 채널이 없습니다.</div>`;
+        return;
+      }
+      el.innerHTML = matches.map((c, idx) => {
+        const active = idx === state.launcherSelectedIdx;
+        const catTags = c.cats.map((cid) => {
+          const cat = state.categories.find((x) => x.id === cid);
+          return cat ? `<span class="text-xs px-1.5 py-0.5 rounded ext-bg border ext-border ext-muted">${cat.name}</span>` : '';
+        }).join('');
+        return `
+          <div onclick="state.launcherSelectedIdx=${idx}; renderLauncher(); showToast('${c.name} 채널 열기');" class="px-3 py-2 rounded-xl flex items-center justify-between gap-2 cursor-pointer border ${active ? 'ext-card border-[#3EA6FF]' : 'border-transparent ext-hover'}">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <span class="w-7 h-7 rounded-full text-xs font-bold flex items-center justify-center shrink-0 text-[#0F0F0F]" style="background:${c.color}">${c.initial}</span>
+              <div class="min-w-0">
+                <div class="text-xs font-semibold ext-text truncate">${c.name}</div>
+                <div class="text-xs ext-muted truncate">${c.handle}</div>
+              </div>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              ${catTags}
+              <button type="button" onclick="event.stopPropagation(); toggleChannelFav('${c.id}')" class="text-sm ${c.fav ? 'text-[#F59E0B]' : 'ext-muted'}">${c.fav ? '★' : '☆'}</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function toggleInlineNomadFav() {
+      toggleChannelFav('ch1');
+    }
+
+    function toggleInlinePopover() {
+      state.inlinePopoverOpen = !state.inlinePopoverOpen;
+      document.getElementById('inline-popover').classList.toggle('hidden', !state.inlinePopoverOpen);
+    }
+
+    function toggleNomadCategory(catId) {
+      const nomad = state.channels.find((c) => c.id === 'ch1');
+      if (!nomad) return;
+      const idx = nomad.cats.indexOf(catId);
+      if (idx >= 0) nomad.cats.splice(idx, 1);
+      else nomad.cats.push(catId);
+      renderView1();
+      renderPopup();
+      renderLauncher();
+      renderView3Inline();
+    }
+
+    function addInlineCategory() {
+      const input = document.getElementById('inline-new-cat');
+      const val = input.value.trim();
+      if (!val) return;
+      const id = 'cat_' + Date.now();
+      state.categories.push({ id, name: val, color: '#60A5FA', expanded: false });
+      const nomad = state.channels.find((c) => c.id === 'ch1');
+      if (nomad) nomad.cats.push(id);
+      input.value = '';
+      renderView1();
+      renderPopup();
+      renderView3Inline();
+      showToast('새 카테고리 "' + val + '" 생성 및 지정 완료');
+    }
+
+    function renderView3Inline() {
+      const nomad = state.channels.find((c) => c.id === 'ch1');
+      if (!nomad) return;
+      document.getElementById('inline-star-icon').textContent = nomad.fav ? '★' : '☆';
+      document.getElementById('inline-cat-count').textContent = String(nomad.cats.length);
+
+      document.getElementById('inline-popover-list').innerHTML = state.categories.map((cat) => {
+        const checked = nomad.cats.includes(cat.id);
+        return `
+          <label class="flex items-center justify-between gap-2 px-2 py-1.5 rounded-lg yt-hover cursor-pointer">
+            <span class="flex items-center gap-2 min-w-0">
+              <input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleNomadCategory('${cat.id}')" class="accent-[#3EA6FF]" />
+              <span class="w-2 h-2 rounded-full shrink-0" style="background:${cat.color}"></span>
+              <span class="text-xs yt-text truncate">${cat.name}</span>
+            </span>
+          </label>
+        `;
+      }).join('');
+    }
+
+    // Keyboard navigation on Quick Launcher
+    document.addEventListener('keydown', (e) => {
+      if (state.activeView !== 3) return;
+      const q = document.getElementById('launcher-input').value;
+      const matches = state.channels.filter((c) => matchesQuery(c.name + ' ' + c.handle, q));
+      if (!matches.length) return;
+      if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        state.launcherSelectedIdx = (state.launcherSelectedIdx + 1) % matches.length;
+        renderLauncher();
+      } else if (e.key === 'ArrowUp') {
+        e.preventDefault();
+        state.launcherSelectedIdx = (state.launcherSelectedIdx - 1 + matches.length) % matches.length;
+        renderLauncher();
+      }
+    });
+
+    // Init
+    setYtTheme('dark');
+    setActiveView(1);
+    setPopupTab('fav');
+    renderView1();
+    renderPopup();
+    renderLauncher();
+    renderView3Inline();
+  </script>
+</body>
+</html>

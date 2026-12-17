@@ -1,0 +1,953 @@
+{
+  "extName": {
+    "message": "TubeShelf — YouTube Subscription Organizer & NotebookLM Link Collector"
+  },
+  "extDescription": {
+    "message": "Organize YouTube subscriptions into categories, pin favorites, track today's KST uploads via RSS, and copy clean links for NotebookLM."
+  },
+  "actionTitle": {
+    "message": "TubeShelf"
+  },
+  "cmdOpenLauncher": {
+    "message": "Open TubeShelf quick channel launcher"
+  },
+  "brandName": {
+    "message": "TubeShelf"
+  },
+  "popupDocumentTitle": {
+    "message": "TubeShelf"
+  },
+  "managerDocumentTitle": {
+    "message": "TubeShelf — Subscription Dashboard"
+  },
+  "commonClose": {
+    "message": "Close"
+  },
+  "commonAdd": {
+    "message": "Add"
+  },
+  "commonSave": {
+    "message": "Save"
+  },
+  "commonCancel": {
+    "message": "Cancel"
+  },
+  "commonDelete": {
+    "message": "Delete"
+  },
+  "commonSelect": {
+    "message": "Select"
+  },
+  "commonClearSelection": {
+    "message": "Clear selection"
+  },
+  "commonSelectedCount": {
+    "message": "$1 selected"
+  },
+  "commonLoadMoreRemaining": {
+    "message": "Load more ($1 remaining)"
+  },
+  "commonCountItems": {
+    "message": "$1"
+  },
+  "commonOpenChannelVideosTitle": {
+    "message": "Open $1 Videos tab"
+  },
+  "commonAssignCategories": {
+    "message": "Assign categories"
+  },
+  "commonAssignCategoriesForChannel": {
+    "message": "Assign categories for $1"
+  },
+  "commonSelectChannelAria": {
+    "message": "Select $1"
+  },
+  "commonSelectAllVisible": {
+    "message": "Select all visible"
+  },
+  "commonLoadingData": {
+    "message": "Loading subscription data..."
+  },
+  "commonClipboardCopyFailed": {
+    "message": "Failed to copy to clipboard."
+  },
+  "commonNewCategoryPlaceholder": {
+    "message": "New category name..."
+  },
+  "commonNewCategoryAria": {
+    "message": "New category name"
+  },
+  "commonNoCategories": {
+    "message": "No categories"
+  },
+  "commonChannelSearchPlaceholder": {
+    "message": "Search channels (supports Korean initials)..."
+  },
+  "todayBadgeLabel": {
+    "message": "Today +$1"
+  },
+  "todayBadgeTitle": {
+    "message": "$1 new video(s) today (KST)"
+  },
+  "todayBadgeAria": {
+    "message": "$1 new video(s) today"
+  },
+  "starRemove": {
+    "message": "Remove from favorites"
+  },
+  "starAdd": {
+    "message": "Add to favorites"
+  },
+  "searchClear": {
+    "message": "Clear search"
+  },
+  "colorSwatchesAria": {
+    "message": "Choose category color"
+  },
+  "colorSwatchItemAria": {
+    "message": "Color $1"
+  },
+  "toastAbort": {
+    "message": "■ Stop"
+  },
+  "syncProgress": {
+    "message": "Syncing subscriptions... ($1 read)"
+  },
+  "syncAborted": {
+    "message": "Subscription sync stopped. Existing data was kept."
+  },
+  "syncEmpty": {
+    "message": "No subscriptions could be read. Existing data was kept."
+  },
+  "syncSaveFailed": {
+    "message": "Failed to save sync: $1"
+  },
+  "syncCompleted": {
+    "message": "Sync complete · $1 total (+$2 added, -$3 removed)"
+  },
+  "syncStartedInTab": {
+    "message": "Opened YouTube subscriptions (/feed/channels) to start sync."
+  },
+  "syncAlreadyRunning": {
+    "message": "Subscription sync is already running."
+  },
+  "syncRetryOnChannelsPage": {
+    "message": "Please try again from the subscriptions page."
+  },
+  "syncSkippedNotice": {
+    "message": "Subscription sync was skipped."
+  },
+  "sidebarAria": {
+    "message": "TubeShelf Subscriptions"
+  },
+  "sidebarLoading": {
+    "message": "Loading TubeShelf..."
+  },
+  "sidebarFavoritesHeading": {
+    "message": "Favorites"
+  },
+  "sidebarFavoritesEmpty": {
+    "message": "Click ★ on a channel to pin it"
+  },
+  "sidebarCategoriesHeading": {
+    "message": "Categories"
+  },
+  "sidebarCategoriesEmpty": {
+    "message": "Add categories in the popup"
+  },
+  "sidebarEmptyChannelList": {
+    "message": "No channels"
+  },
+  "sidebarUncatTitle": {
+    "message": "Organize uncategorized channels in dashboard"
+  },
+  "sidebarUncatLabel": {
+    "message": "Uncategorized"
+  },
+  "inlineFavRemove": {
+    "message": "Remove from TubeShelf favorites"
+  },
+  "inlineFavAdd": {
+    "message": "Add to TubeShelf favorites"
+  },
+  "inlineClassifyTitle": {
+    "message": "Categorize in TubeShelf"
+  },
+  "inlineClassifyLabel": {
+    "message": "Categories"
+  },
+  "inlineClassifyCountLabel": {
+    "message": "Categories ($1)"
+  },
+  "inlinePopoverAria": {
+    "message": "Channel category assignment"
+  },
+  "inlinePopoverTitle": {
+    "message": "Categorize $1"
+  },
+  "inlinePopoverEmpty": {
+    "message": "Create your first category below"
+  },
+  "inlineFavAddedToast": {
+    "message": "★ Added to favorites."
+  },
+  "inlineFavRemovedToast": {
+    "message": "☆ Removed from favorites."
+  },
+  "inlineCategoryAssignedToast": {
+    "message": "Added to \"$1\" category."
+  },
+  "launcherAria": {
+    "message": "TubeShelf Quick Launcher"
+  },
+  "launcherSearchAria": {
+    "message": "Quick search channels"
+  },
+  "launcherCloseTitle": {
+    "message": "Close (Esc)"
+  },
+  "launcherCloseAria": {
+    "message": "Close quick launcher"
+  },
+  "launcherListAria": {
+    "message": "Channel search results"
+  },
+  "launcherLoading": {
+    "message": "Loading subscriptions..."
+  },
+  "launcherNoChannels": {
+    "message": "No synced channels yet. Run subscription sync from the popup."
+  },
+  "launcherNoSearchMatch": {
+    "message": "No channels match \"$1\"."
+  },
+  "launcherMoreNotice": {
+    "message": "Showing top $1 ($2 matching) · Type more to narrow results"
+  },
+  "launcherCopyTitle": {
+    "message": "Copy latest links (C)"
+  },
+  "launcherCopyAria": {
+    "message": "Copy latest links for $1"
+  },
+  "launcherHintMove": {
+    "message": "Navigate"
+  },
+  "launcherHintOpen": {
+    "message": "Open channel"
+  },
+  "launcherHintFav": {
+    "message": "Favorite"
+  },
+  "launcherHintCopy": {
+    "message": "Copy latest links"
+  },
+  "launcherFavAdded": {
+    "message": "\"$1\" added to favorites"
+  },
+  "launcherFavRemoved": {
+    "message": "\"$1\" removed from favorites"
+  },
+  "launcherRssEmpty": {
+    "message": "No recent videos to copy for \"$1\""
+  },
+  "launcherRssCopied": {
+    "message": "Copied $2 latest link(s) from \"$1\""
+  },
+  "collectorFormatUrl": {
+    "message": "URL only"
+  },
+  "collectorFormatUrlCompact": {
+    "message": "URL only"
+  },
+  "collectorFormatTitle": {
+    "message": "Title + URL"
+  },
+  "collectorFormatTitleCompact": {
+    "message": "Title+URL"
+  },
+  "collectorFormatMarkdown": {
+    "message": "Markdown"
+  },
+  "collectorPageResults": {
+    "message": "Search results"
+  },
+  "collectorPageChannelVideos": {
+    "message": "Channel videos"
+  },
+  "collectorPagePlaylist": {
+    "message": "Playlist"
+  },
+  "collectorPageUnsupported": {
+    "message": "Unsupported page"
+  },
+  "collectorPageResultsWithPath": {
+    "message": "Search results (/results)"
+  },
+  "collectorPageChannelVideosWithPath": {
+    "message": "Channel videos (/videos)"
+  },
+  "collectorPagePlaylistWithPath": {
+    "message": "Playlist (/playlist)"
+  },
+  "collectorPageUnsupportedPopup": {
+    "message": "Link Collector"
+  },
+  "collectorToolbarAria": {
+    "message": "TubeShelf NotebookLM link collector toolbar"
+  },
+  "collectorTitleFilterPlaceholder": {
+    "message": "Title filter..."
+  },
+  "collectorTitleFilterAria": {
+    "message": "Filter by video title"
+  },
+  "collectorFilterShorts": {
+    "message": "Exclude Shorts"
+  },
+  "collectorFilterAds": {
+    "message": "Exclude Ads"
+  },
+  "collectorFilterLive": {
+    "message": "Exclude Live"
+  },
+  "collectorAutoLoadTrigger": {
+    "message": "Load more:"
+  },
+  "collectorAutoLoadTargetAria": {
+    "message": "Target video count to load"
+  },
+  "collectorAutoLoadPresetMax": {
+    "message": "Max $1 ▾"
+  },
+  "collectorAutoLoadPresetCount": {
+    "message": "$1 ▾"
+  },
+  "collectorAutoLoadProgress": {
+    "message": "Loading $1/$2 · ■ Stop"
+  },
+  "collectorAutoLoadAborted": {
+    "message": "Loading stopped ($1 loaded)"
+  },
+  "collectorAutoLoadDone": {
+    "message": "Loaded $1 videos"
+  },
+  "collectorSelectionMode": {
+    "message": "Select"
+  },
+  "collectorCopyFormatAria": {
+    "message": "Copy format"
+  },
+  "collectorOptionsToggle": {
+    "message": "Chunks · Options ▾"
+  },
+  "collectorPopoverAria": {
+    "message": "NotebookLM chunk copy and filter options"
+  },
+  "collectorPopoverTitle": {
+    "message": "NotebookLM Chunks · Options"
+  },
+  "collectorOptionsCloseAria": {
+    "message": "Close options"
+  },
+  "collectorFilterMeta": {
+    "message": "$1 filtered / $2 total"
+  },
+  "collectorTopCopyBtn": {
+    "message": "Copy top $1"
+  },
+  "collectorChunkCopyBtn": {
+    "message": "Copy $1 ($2)"
+  },
+  "collectorNoVideos": {
+    "message": "No videos to copy."
+  },
+  "collectorNoSelectedVideos": {
+    "message": "No videos selected."
+  },
+  "collectorCopiedToast": {
+    "message": "Copied $1 link(s) ($2)"
+  },
+  "collectorSummaryCount": {
+    "message": "$1 · $2"
+  },
+  "collectorSummarySelected": {
+    "message": "$1 · $2 selected"
+  },
+  "collectorCopySelectedBtn": {
+    "message": "Copy selected ($1)"
+  },
+  "collectorCopyTop50Btn": {
+    "message": "Copy links (Top 50 · NotebookLM)"
+  },
+  "collectorCopyCountBtn": {
+    "message": "Copy links ($1 · NotebookLM)"
+  },
+  "collectorCardSelectTitle": {
+    "message": "Include in NotebookLM copy list"
+  },
+  "popupOpenManager": {
+    "message": "Open Dashboard"
+  },
+  "popupSyncAction": {
+    "message": "Sync Subscriptions"
+  },
+  "popupSyncButton": {
+    "message": "Sync"
+  },
+  "popupSyncRunButton": {
+    "message": "Run Subscription Sync"
+  },
+  "popupSettingsTitle": {
+    "message": "Backup & Debug Settings"
+  },
+  "popupSettingsAria": {
+    "message": "Backup and debug settings"
+  },
+  "popupSettingsClose": {
+    "message": "Close settings"
+  },
+  "popupLastSyncedLoading": {
+    "message": "Last synced: loading..."
+  },
+  "popupLastSyncedNone": {
+    "message": "Last synced: never"
+  },
+  "popupLastSyncedValue": {
+    "message": "Last synced: $1"
+  },
+  "popupBackupTitle": {
+    "message": "JSON Backup & Restore"
+  },
+  "popupImportModeLabel": {
+    "message": "Import mode"
+  },
+  "popupImportModeMerge": {
+    "message": "Merge (default)"
+  },
+  "popupImportModeOverwrite": {
+    "message": "Overwrite all"
+  },
+  "popupExportJson": {
+    "message": "Export JSON"
+  },
+  "popupImportJson": {
+    "message": "Import JSON"
+  },
+  "popupBackupExported": {
+    "message": "Downloaded backup file ($1)."
+  },
+  "popupBackupImported": {
+    "message": "Import complete ($1) · $2 total (+$3 added, $4 kept/updated)"
+  },
+  "popupLogsTitle": {
+    "message": "Debug Logs"
+  },
+  "popupLogLevelLabel": {
+    "message": "Log level"
+  },
+  "popupLogLevelInfoDefault": {
+    "message": "INFO (default)"
+  },
+  "popupLogLevelChanged": {
+    "message": "Log level changed to $1."
+  },
+  "popupLogUsage": {
+    "message": "active $1 KB / $3 KB · archive $2 KB / $3 KB"
+  },
+  "popupDownloadLogs": {
+    "message": "Download Logs (.log)"
+  },
+  "popupClearLogs": {
+    "message": "Clear Logs"
+  },
+  "popupLogDownloaded": {
+    "message": "Downloaded log file ($1)."
+  },
+  "popupLogCleared": {
+    "message": "Cleared debug logs."
+  },
+  "popupTabFav": {
+    "message": "★ Favorites"
+  },
+  "popupTabCat": {
+    "message": "📁 Categories"
+  },
+  "popupTabLink": {
+    "message": "📋 Collect Links"
+  },
+  "popupFooterStats": {
+    "message": "$1 subscribed · $2 uncategorized"
+  },
+  "popupAssignHeader": {
+    "message": "$1 · Categories"
+  },
+  "popupAssignCloseAria": {
+    "message": "Close category assignment"
+  },
+  "popupAssignEmpty": {
+    "message": "No categories yet. Create one in the 📁 Categories tab first."
+  },
+  "popupRssButtonLabel": {
+    "message": "RSS"
+  },
+  "popupRssCopyTitle": {
+    "message": "Copy latest video links (RSS)"
+  },
+  "popupRssCopyAria": {
+    "message": "Copy latest RSS videos for $1"
+  },
+  "popupRssLatestCopyTitle": {
+    "message": "Copy latest RSS links for $1"
+  },
+  "popupRssCopiedToast": {
+    "message": "Copied $2 RSS link(s) from \"$1\""
+  },
+  "popupRssEmptyToast": {
+    "message": "No recent videos to copy for \"$1\"."
+  },
+  "popupFavEmptyNoSync": {
+    "message": "No synced subscriptions yet. Click [Sync] below to import your subscriptions."
+  },
+  "popupFavEmptyNoFavs": {
+    "message": "No favorite channels yet. Search above or click ★ in 📁 Categories to pin channels."
+  },
+  "popupSearchNoMatch": {
+    "message": "No matching channels found."
+  },
+  "popupSectionFavMatches": {
+    "message": "Favorites ($1)"
+  },
+  "popupSectionAllMatches": {
+    "message": "All Subscriptions ($1)"
+  },
+  "popupChipAllCategories": {
+    "message": "All Categories"
+  },
+  "popupChipUncategorized": {
+    "message": "Uncategorized ($1)"
+  },
+  "popupBulkPickerTitle": {
+    "message": "Bulk add channels to \"$1\""
+  },
+  "popupBulkPickerCloseAria": {
+    "message": "Close bulk channel picker"
+  },
+  "popupBulkPickerSelectAll": {
+    "message": "Select all $1 results"
+  },
+  "popupBulkPickerNoSynced": {
+    "message": "No synced subscriptions found."
+  },
+  "popupBulkPickerAlreadyIn": {
+    "message": "Added"
+  },
+  "popupBulkPickerSubmit": {
+    "message": "Add $1 selected"
+  },
+  "popupBulkPickerSearchPlaceholder": {
+    "message": "Search channels to add..."
+  },
+  "popupBulkAssignSuccess": {
+    "message": "Added $2 channel(s) to \"$1\"."
+  },
+  "popupBulkAssignAlready": {
+    "message": "Selected channels are already in \"$1\"."
+  },
+  "popupUncatNone": {
+    "message": "No uncategorized channels."
+  },
+  "popupUncatNoMatch": {
+    "message": "No uncategorized channels match your search."
+  },
+  "popupUncatBulkToggle": {
+    "message": "Bulk Select"
+  },
+  "popupUncatSelectCategoryAria": {
+    "message": "Select target category"
+  },
+  "popupUncatAssignButton": {
+    "message": "Add"
+  },
+  "popupBulkFavAdded": {
+    "message": "Added $1 channel(s) to favorites."
+  },
+  "popupBulkFavAlready": {
+    "message": "Selected channels are already in favorites."
+  },
+  "popupCategoriesEmpty": {
+    "message": "No categories yet. Create your first category above."
+  },
+  "popupCategoryCreated": {
+    "message": "Created category \"$1\""
+  },
+  "popupCategoryDeleted": {
+    "message": "Category deleted."
+  },
+  "popupCategorySearchNoMatch": {
+    "message": "No category channels match your search."
+  },
+  "popupCategoryMembersEmpty": {
+    "message": "No channels assigned to this category."
+  },
+  "popupCategorySearchMemberCount": {
+    "message": "$1/$2"
+  },
+  "rssTrackOnTitle": {
+    "message": "RSS today tracking ON (click to turn off)"
+  },
+  "rssTrackOffTitle": {
+    "message": "RSS today tracking OFF (click to turn on)"
+  },
+  "rssTrackOnAria": {
+    "message": "$1 RSS today tracking ON"
+  },
+  "rssTrackOffAria": {
+    "message": "$1 RSS today tracking OFF"
+  },
+  "popupRssTrackToggledOn": {
+    "message": "Enabled RSS today tracking for \"$1\""
+  },
+  "popupRssTrackToggledOff": {
+    "message": "Disabled RSS today tracking for \"$1\""
+  },
+  "popupMoveUp": {
+    "message": "Move up"
+  },
+  "popupMoveUpAria": {
+    "message": "Move $1 up"
+  },
+  "popupMoveDown": {
+    "message": "Move down"
+  },
+  "popupMoveDownAria": {
+    "message": "Move $1 down"
+  },
+  "popupEditCategory": {
+    "message": "Edit name/color"
+  },
+  "popupEditCategoryAria": {
+    "message": "Edit $1"
+  },
+  "popupEditCategoryInputAria": {
+    "message": "Edit category name"
+  },
+  "popupDeleteCategory": {
+    "message": "Delete category"
+  },
+  "popupDeleteCategoryAria": {
+    "message": "Delete $1"
+  },
+  "popupDeleteCategoryConfirm": {
+    "message": "Delete category \"$1\"? (Channel subscriptions will be kept)"
+  },
+  "popupCategoryBulkAddBtn": {
+    "message": "Bulk Add Channels"
+  },
+  "popupLinkViewAria": {
+    "message": "Link collector view"
+  },
+  "popupSubtabCurrentPage": {
+    "message": "Current Page"
+  },
+  "popupSubtabTodayKst": {
+    "message": "Today New (KST)"
+  },
+  "popupTodayRefreshLoading": {
+    "message": "Loading..."
+  },
+  "popupTodayRefresh": {
+    "message": "Refresh"
+  },
+  "popupTodayTrackedCount": {
+    "message": "$1 tracked channel(s)"
+  },
+  "popupTodayFetchedAt": {
+    "message": "Updated $1"
+  },
+  "popupTodayFailedCount": {
+    "message": "$1 failed"
+  },
+  "popupTodayScopeFavorites": {
+    "message": "⭐ Favorites"
+  },
+  "popupTodayScopeTrackedCats": {
+    "message": "All Tracked Categories"
+  },
+  "popupTodayScopeSingleCat": {
+    "message": "Select Category ▾"
+  },
+  "popupTodayNoCategories": {
+    "message": "No categories created yet. Create one in the 📁 Categories tab."
+  },
+  "popupTodayCatSelectAria": {
+    "message": "Select category filter for today's videos"
+  },
+  "popupTodayUntrackedPrompt": {
+    "message": "RSS today tracking is off for \"$1\"."
+  },
+  "popupTodayEnableTrackBtn": {
+    "message": "🔔 Turn On Tracking"
+  },
+  "popupTodayFetchingRss": {
+    "message": "Fetching RSS feeds for favorites and tracked categories..."
+  },
+  "popupTodayCopyTopBtn": {
+    "message": "Copy Today's Links (NotebookLM · Top $1)"
+  },
+  "popupTodayCopyCountBtn": {
+    "message": "Copy Today's Links (NotebookLM · $1)"
+  },
+  "popupChunkCopySuffix": {
+    "message": "Copy $1"
+  },
+  "popupTodayCopySuccessLabel": {
+    "message": "Today's links"
+  },
+  "popupPageCopySuccessLabel": {
+    "message": "Links"
+  },
+  "popupCopiedVideosToast": {
+    "message": "Copied $2 $1 ($3)"
+  },
+  "popupTodayEmptyDefault": {
+    "message": "No new videos uploaded today (KST)."
+  },
+  "popupTodayEmptyNoTracked": {
+    "message": "No favorite channels or categories with RSS today tracking (🔔) enabled."
+  },
+  "popupTodayEmptyNoFavs": {
+    "message": "No favorite channels yet."
+  },
+  "popupTodayEmptyNoTrackedCats": {
+    "message": "No categories have RSS today tracking (🔔) enabled. Turn on 🔔 in 📁 Categories."
+  },
+  "popupTodayEmptyKeyword": {
+    "message": "No today's videos match your search keyword."
+  },
+  "popupTodayVideosHeading": {
+    "message": "Today's New Videos ($1)"
+  },
+  "popupTagShorts": {
+    "message": "Shorts"
+  },
+  "popupTagLive": {
+    "message": "Live"
+  },
+  "popupTagAd": {
+    "message": "Ad"
+  },
+  "popupPageDetect": {
+    "message": "Re-scan"
+  },
+  "popupPageReading": {
+    "message": "Reading videos from the active YouTube tab..."
+  },
+  "popupPageUnsupportedGuide": {
+    "message": "Open a YouTube Search (/results), Channel Videos (/videos), or Playlist (/playlist) page to collect video links automatically."
+  },
+  "popupPageSummary": {
+    "message": "$1 detected · $2 after filters"
+  },
+  "popupPageAutoLoading": {
+    "message": "Auto-loading..."
+  },
+  "popupFormatGroupAria": {
+    "message": "Copy output format"
+  },
+  "popupPageTop10": {
+    "message": "Top 10"
+  },
+  "popupPageTop20": {
+    "message": "Top 20"
+  },
+  "popupPageEmptyChunk": {
+    "message": "Copy 1~50"
+  },
+  "popupPageNoMatch": {
+    "message": "No videos match the current filters."
+  },
+  "popupPageVideoListHeading": {
+    "message": "Video List ($1)"
+  },
+  "popupSearchVideosPlaceholder": {
+    "message": "Filter by video title keyword..."
+  },
+  "managerViewsHeading": {
+    "message": "Views"
+  },
+  "managerViewAll": {
+    "message": "All Subscriptions"
+  },
+  "managerViewUncat": {
+    "message": "Uncategorized"
+  },
+  "managerViewFav": {
+    "message": "★ Favorites"
+  },
+  "managerViewFallbackCat": {
+    "message": "Category"
+  },
+  "managerSelectAllVisibleCount": {
+    "message": "Select all $1 visible"
+  },
+  "managerFilteredCount": {
+    "message": "$1 / $2"
+  },
+  "managerEmptyNoSync": {
+    "message": "No synced subscriptions yet. Click [Sync] at top left to import your subscriptions."
+  },
+  "managerEmptyNoMatch": {
+    "message": "No channels to display."
+  },
+  "managerBulkTargetAria": {
+    "message": "Target category for bulk action"
+  },
+  "managerBulkAddCategory": {
+    "message": "Add to Category"
+  },
+  "managerBulkRemoveCategory": {
+    "message": "Remove from Category"
+  },
+  "managerBulkAddFav": {
+    "message": "★ Add Favorite"
+  },
+  "managerBulkRemoveFav": {
+    "message": "☆ Remove Favorite"
+  },
+  "managerBulkRemovedCount": {
+    "message": "Removed $2 channel(s) from \"$1\"."
+  },
+  "managerBulkRemoveNone": {
+    "message": "None of the selected channels were in \"$1\"."
+  },
+  "managerBulkFavRemovedCount": {
+    "message": "Removed $1 channel(s) from favorites."
+  },
+  "managerBulkFavRemoveNone": {
+    "message": "None of the selected channels were favorited."
+  },
+  "errRssHttpStatus": {
+    "message": "RSS fetch failed (HTTP $1)"
+  },
+  "errRssNetwork": {
+    "message": "RSS fetch network error."
+  },
+  "errInvalidChannelId": {
+    "message": "Invalid YouTube channel ID."
+  },
+  "errCategoryNameEmpty": {
+    "message": "Please enter a category name."
+  },
+  "errInvalidCategoryColor": {
+    "message": "Invalid category color."
+  },
+  "errCategoryNotFound": {
+    "message": "Category not found."
+  },
+  "errChannelNotFound": {
+    "message": "Channel not found."
+  },
+  "errInvalidRuntimeMessage": {
+    "message": "Invalid runtime message."
+  },
+  "errInvalidRuntimeResponse": {
+    "message": "Invalid runtime response."
+  },
+  "errBackgroundGeneric": {
+    "message": "Background processing error occurred."
+  },
+  "errUnexpectedChannelsResponse": {
+    "message": "Unexpected response from subscriptions page."
+  },
+  "errOpenChannelsPageFailed": {
+    "message": "Failed to open YouTube subscriptions page."
+  },
+  "errUnexpectedSyncResponse": {
+    "message": "Unexpected sync response."
+  },
+  "errSyncFailed": {
+    "message": "Subscription sync failed."
+  },
+  "errSyncRequestFailed": {
+    "message": "Sync request failed"
+  },
+  "errReloadYouTubeTab": {
+    "message": "Please refresh the active YouTube tab (F5) and try again."
+  },
+  "errBackupMalformedJson": {
+    "message": "Malformed JSON: $1"
+  },
+  "errBackupUnsupportedSchema": {
+    "message": "Unsupported backup schema version (expected $1)."
+  },
+  "errBackupInvalidSchema": {
+    "message": "Invalid backup file structure."
+  },
+  "errUpsertChannel": {
+    "message": "Failed to register channel"
+  },
+  "errToggleFavorite": {
+    "message": "Failed to update favorite"
+  },
+  "errToggleFavoriteGeneric": {
+    "message": "An error occurred while updating favorite."
+  },
+  "errSaveCategories": {
+    "message": "Failed to save categories"
+  },
+  "errCreateCategory": {
+    "message": "Failed to create category"
+  },
+  "errUpdateCategory": {
+    "message": "Failed to update category"
+  },
+  "errReorderCategory": {
+    "message": "Failed to reorder category"
+  },
+  "errDeleteCategory": {
+    "message": "Failed to delete category"
+  },
+  "errAssignCategory": {
+    "message": "Failed to assign category"
+  },
+  "errFetchRss": {
+    "message": "Failed to fetch latest channel RSS."
+  },
+  "errCopyRss": {
+    "message": "An error occurred while copying RSS links."
+  },
+  "errLoadState": {
+    "message": "Failed to load state."
+  },
+  "errSetCategories": {
+    "message": "Failed to assign categories"
+  },
+  "errBulkAssignCategory": {
+    "message": "Bulk category assignment failed"
+  },
+  "errBulkSetFavorite": {
+    "message": "Bulk favorite update failed"
+  },
+  "errUpdateRssTrack": {
+    "message": "Failed to update RSS tracking setting"
+  },
+  "errFetchTodayRss": {
+    "message": "Failed to fetch today's RSS."
+  },
+  "errCollectPageVideos": {
+    "message": "Failed to read videos from page."
+  },
+  "errExportBackup": {
+    "message": "Failed to export backup"
+  },
+  "errImportBackup": {
+    "message": "Failed to import backup."
+  },
+  "errReadBackupFile": {
+    "message": "Failed to read JSON file"
+  },
+  "errFetchLogs": {
+    "message": "Failed to load logs."
+  }
+}

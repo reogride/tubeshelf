@@ -1,0 +1,50 @@
+{
+  "manifest_version": 3,
+  "name": "__MSG_extName__",
+  "description": "__MSG_extDescription__",
+  "version": "0.1.0",
+  "default_locale": "ko",
+  "icons": {
+    "48": "icons/tubeshelf.svg",
+    "96": "icons/tubeshelf.svg"
+  },
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "{8f4a2e6c-7b1d-4d93-a5c2-3e9f60b81d4a}",
+      "strict_min_version": "140.0",
+      "data_collection_permissions": {
+        "required": ["none"]
+      }
+    }
+  },
+  "permissions": ["storage", "activeTab", "tabs", "clipboardWrite"],
+  "host_permissions": ["https://www.youtube.com/*"],
+  "background": {
+    "scripts": ["background/index.js"],
+    "type": "module"
+  },
+  "action": {
+    "default_icon": {
+      "16": "icons/tubeshelf.svg",
+      "32": "icons/tubeshelf.svg"
+    },
+    "default_title": "__MSG_actionTitle__",
+    "default_popup": "popup/index.html"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://www.youtube.com/*"],
+      "js": ["content/index.js"],
+      "css": ["content/content.css"],
+      "run_at": "document_idle"
+    }
+  ],
+  "commands": {
+    "open-quick-launcher": {
+      "suggested_key": {
+        "default": "Alt+Y"
+      },
+      "description": "__MSG_cmdOpenLauncher__"
+    }
+  }
+}

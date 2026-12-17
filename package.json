@@ -1,0 +1,36 @@
+{
+  "name": "tubeshelf-firefox",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Firefox add-on for categorizing YouTube subscriptions, favorites quick-access, KST today RSS feed, and NotebookLM link collection.",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "lint": "biome check src tests scripts",
+    "lint:fix": "biome check --write src tests scripts",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "build": "node scripts/build.mjs",
+    "build:firefox": "node scripts/build.mjs --target=firefox",
+    "build:chrome": "node scripts/build.mjs --target=chrome",
+    "build:all": "npm run build:firefox && npm run build:chrome",
+    "watch": "node scripts/build.mjs --watch",
+    "watch:chrome": "node scripts/build.mjs --target=chrome --watch",
+    "verify:dist": "node scripts/verify-dist.mjs",
+    "verify:dist:firefox": "node scripts/verify-dist.mjs --target=firefox",
+    "verify:dist:chrome": "node scripts/verify-dist.mjs --target=chrome",
+    "verify:dist:all": "npm run verify:dist:firefox && npm run verify:dist:chrome",
+    "pack:firefox": "npm run build:firefox && npm run verify:dist:firefox && node scripts/pack-firefox.mjs",
+    "check": "npm run typecheck && npm run lint && npm run test && npm run build:all && npm run verify:dist:all",
+    "verify": "npm run check",
+    "prepare": "node -e \"const fs=require('node:fs');if(fs.existsSync('.git'))require('node:child_process').execFileSync('git',['config','core.hooksPath','.githooks'],{stdio:'inherit'})\""
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.6.10",
+    "@types/firefox-webext-browser": "^143.0.1",
+    "@types/node": "^26.6.11",
+    "esbuild": "^0.28.2",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  }
+}

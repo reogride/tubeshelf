@@ -1,0 +1,953 @@
+{
+  "extName": {
+    "message": "TubeShelf — 유튜브 구독 정리 & NotebookLM 링크 수집"
+  },
+  "extDescription": {
+    "message": "유튜브 구독 채널을 카테고리별로 분류하고, 즐겨찾기 빠른 접근, KST 오늘 신규 영상(RSS) 및 NotebookLM용 링크 일괄 복사를 지원합니다."
+  },
+  "actionTitle": {
+    "message": "TubeShelf"
+  },
+  "cmdOpenLauncher": {
+    "message": "TubeShelf 빠른 채널 런처 열기"
+  },
+  "brandName": {
+    "message": "TubeShelf"
+  },
+  "popupDocumentTitle": {
+    "message": "TubeShelf"
+  },
+  "managerDocumentTitle": {
+    "message": "TubeShelf — 구독 채널 대시보드"
+  },
+  "commonClose": {
+    "message": "닫기"
+  },
+  "commonAdd": {
+    "message": "추가"
+  },
+  "commonSave": {
+    "message": "저장"
+  },
+  "commonCancel": {
+    "message": "취소"
+  },
+  "commonDelete": {
+    "message": "삭제"
+  },
+  "commonSelect": {
+    "message": "선택"
+  },
+  "commonClearSelection": {
+    "message": "선택 해제"
+  },
+  "commonSelectedCount": {
+    "message": "$1개 선택됨"
+  },
+  "commonLoadMoreRemaining": {
+    "message": "더 보기 ($1개 남음)"
+  },
+  "commonCountItems": {
+    "message": "$1개"
+  },
+  "commonOpenChannelVideosTitle": {
+    "message": "$1 동영상 탭 열기"
+  },
+  "commonAssignCategories": {
+    "message": "카테고리 분류"
+  },
+  "commonAssignCategoriesForChannel": {
+    "message": "$1 카테고리 분류"
+  },
+  "commonSelectChannelAria": {
+    "message": "$1 선택"
+  },
+  "commonSelectAllVisible": {
+    "message": "표시된 항목 전체 선택"
+  },
+  "commonLoadingData": {
+    "message": "구독 데이터를 불러오는 중..."
+  },
+  "commonClipboardCopyFailed": {
+    "message": "클립보드 복사에 실패했습니다."
+  },
+  "commonNewCategoryPlaceholder": {
+    "message": "새 카테고리 이름..."
+  },
+  "commonNewCategoryAria": {
+    "message": "새 카테고리 이름"
+  },
+  "commonNoCategories": {
+    "message": "카테고리 없음"
+  },
+  "commonChannelSearchPlaceholder": {
+    "message": "채널 검색 (초성 지원: ㄱㅂ)..."
+  },
+  "todayBadgeLabel": {
+    "message": "오늘 +$1"
+  },
+  "todayBadgeTitle": {
+    "message": "오늘(KST) 신규 동영상 $1개"
+  },
+  "todayBadgeAria": {
+    "message": "오늘 신규 동영상 $1개"
+  },
+  "starRemove": {
+    "message": "즐겨찾기 해제"
+  },
+  "starAdd": {
+    "message": "즐겨찾기 추가"
+  },
+  "searchClear": {
+    "message": "검색어 지우기"
+  },
+  "colorSwatchesAria": {
+    "message": "카테고리 색상 선택"
+  },
+  "colorSwatchItemAria": {
+    "message": "색상 $1"
+  },
+  "toastAbort": {
+    "message": "■ 중단"
+  },
+  "syncProgress": {
+    "message": "구독 동기화 중... ($1개 읽음)"
+  },
+  "syncAborted": {
+    "message": "구독 동기화가 중단되었습니다. 기존 데이터는 유지됩니다."
+  },
+  "syncEmpty": {
+    "message": "구독 채널을 읽지 못했습니다. 기존 데이터는 유지됩니다."
+  },
+  "syncSaveFailed": {
+    "message": "동기화 저장 실패: $1"
+  },
+  "syncCompleted": {
+    "message": "동기화 완료 · 총 $1개 (+$2 추가, -$3 삭제)"
+  },
+  "syncStartedInTab": {
+    "message": "유튜브 구독 페이지(/feed/channels)를 열어 동기화를 시작했습니다."
+  },
+  "syncAlreadyRunning": {
+    "message": "구독 동기화가 이미 실행 중입니다."
+  },
+  "syncRetryOnChannelsPage": {
+    "message": "구독 페이지에서 다시 시도해 주세요."
+  },
+  "syncSkippedNotice": {
+    "message": "구독 동기화가 건너뛰어졌습니다."
+  },
+  "sidebarAria": {
+    "message": "TubeShelf 구독 정리"
+  },
+  "sidebarLoading": {
+    "message": "TubeShelf 불러오는 중..."
+  },
+  "sidebarFavoritesHeading": {
+    "message": "즐겨찾기"
+  },
+  "sidebarFavoritesEmpty": {
+    "message": "채널에서 ★를 눌러 고정하세요"
+  },
+  "sidebarCategoriesHeading": {
+    "message": "카테고리"
+  },
+  "sidebarCategoriesEmpty": {
+    "message": "팝업에서 카테고리를 추가하세요"
+  },
+  "sidebarEmptyChannelList": {
+    "message": "채널 없음"
+  },
+  "sidebarUncatTitle": {
+    "message": "큰 창에서 미분류 채널 정리하기"
+  },
+  "sidebarUncatLabel": {
+    "message": "미분류 채널"
+  },
+  "inlineFavRemove": {
+    "message": "TubeShelf 즐겨찾기 해제"
+  },
+  "inlineFavAdd": {
+    "message": "TubeShelf 즐겨찾기 추가"
+  },
+  "inlineClassifyTitle": {
+    "message": "TubeShelf 카테고리 분류"
+  },
+  "inlineClassifyLabel": {
+    "message": "분류"
+  },
+  "inlineClassifyCountLabel": {
+    "message": "분류 ($1)"
+  },
+  "inlinePopoverAria": {
+    "message": "채널 카테고리 분류"
+  },
+  "inlinePopoverTitle": {
+    "message": "$1 분류"
+  },
+  "inlinePopoverEmpty": {
+    "message": "아래에서 첫 카테고리를 추가하세요"
+  },
+  "inlineFavAddedToast": {
+    "message": "★ 즐겨찾기에 추가했습니다."
+  },
+  "inlineFavRemovedToast": {
+    "message": "☆ 즐겨찾기에서 해제했습니다."
+  },
+  "inlineCategoryAssignedToast": {
+    "message": "\"$1\" 카테고리에 분류했습니다."
+  },
+  "launcherAria": {
+    "message": "TubeShelf 퀵 런처"
+  },
+  "launcherSearchAria": {
+    "message": "채널 초성 검색"
+  },
+  "launcherCloseTitle": {
+    "message": "닫기 (Esc)"
+  },
+  "launcherCloseAria": {
+    "message": "퀵 런처 닫기"
+  },
+  "launcherListAria": {
+    "message": "채널 검색 결과"
+  },
+  "launcherLoading": {
+    "message": "구독 목록을 불러오는 중..."
+  },
+  "launcherNoChannels": {
+    "message": "구독 채널이 아직 없습니다. 팝업에서 구독 동기화를 실행하세요."
+  },
+  "launcherNoSearchMatch": {
+    "message": "\"$1\"에 일치하는 채널이 없습니다."
+  },
+  "launcherMoreNotice": {
+    "message": "상위 $1개 표시 중 (총 $2개 매칭) · 검색어를 더 입력해 좁혀보세요"
+  },
+  "launcherCopyTitle": {
+    "message": "최신 링크 복사 (C)"
+  },
+  "launcherCopyAria": {
+    "message": "$1 최신 링크 복사"
+  },
+  "launcherHintMove": {
+    "message": "이동"
+  },
+  "launcherHintOpen": {
+    "message": "채널 열기"
+  },
+  "launcherHintFav": {
+    "message": "즐겨찾기"
+  },
+  "launcherHintCopy": {
+    "message": "최신 링크 복사"
+  },
+  "launcherFavAdded": {
+    "message": "\"$1\" 즐겨찾기에 추가됨"
+  },
+  "launcherFavRemoved": {
+    "message": "\"$1\" 즐겨찾기에서 해제됨"
+  },
+  "launcherRssEmpty": {
+    "message": "\"$1\" 복사할 최신 영상이 없습니다"
+  },
+  "launcherRssCopied": {
+    "message": "\"$1\" 최신 링크 $2개 복사됨"
+  },
+  "collectorFormatUrl": {
+    "message": "URL만"
+  },
+  "collectorFormatUrlCompact": {
+    "message": "URL만"
+  },
+  "collectorFormatTitle": {
+    "message": "제목 + URL"
+  },
+  "collectorFormatTitleCompact": {
+    "message": "제목+URL"
+  },
+  "collectorFormatMarkdown": {
+    "message": "Markdown"
+  },
+  "collectorPageResults": {
+    "message": "검색 결과"
+  },
+  "collectorPageChannelVideos": {
+    "message": "채널 동영상"
+  },
+  "collectorPagePlaylist": {
+    "message": "재생목록"
+  },
+  "collectorPageUnsupported": {
+    "message": "미지원 페이지"
+  },
+  "collectorPageResultsWithPath": {
+    "message": "검색 결과 (/results)"
+  },
+  "collectorPageChannelVideosWithPath": {
+    "message": "채널 동영상 (/videos)"
+  },
+  "collectorPagePlaylistWithPath": {
+    "message": "재생목록 (/playlist)"
+  },
+  "collectorPageUnsupportedPopup": {
+    "message": "링크 수집"
+  },
+  "collectorToolbarAria": {
+    "message": "TubeShelf NotebookLM 링크 수집 툴바"
+  },
+  "collectorTitleFilterPlaceholder": {
+    "message": "제목 필터..."
+  },
+  "collectorTitleFilterAria": {
+    "message": "제목 키워드 필터"
+  },
+  "collectorFilterShorts": {
+    "message": "Shorts 제외"
+  },
+  "collectorFilterAds": {
+    "message": "광고 제외"
+  },
+  "collectorFilterLive": {
+    "message": "라이브 제외"
+  },
+  "collectorAutoLoadTrigger": {
+    "message": "더 불러오기:"
+  },
+  "collectorAutoLoadTargetAria": {
+    "message": "불러올 동영상 목표 수"
+  },
+  "collectorAutoLoadPresetMax": {
+    "message": "최대 $1개 ▾"
+  },
+  "collectorAutoLoadPresetCount": {
+    "message": "$1개 ▾"
+  },
+  "collectorAutoLoadProgress": {
+    "message": "불러오는 중 $1/$2 · ■ 중단"
+  },
+  "collectorAutoLoadAborted": {
+    "message": "불러오기 중단 ($1개 로드됨)"
+  },
+  "collectorAutoLoadDone": {
+    "message": "동영상 $1개 불러오기 완료"
+  },
+  "collectorSelectionMode": {
+    "message": "선택 모드"
+  },
+  "collectorCopyFormatAria": {
+    "message": "복사 형식"
+  },
+  "collectorOptionsToggle": {
+    "message": "분할 · 옵션 ▾"
+  },
+  "collectorPopoverAria": {
+    "message": "NotebookLM 분할 복사 및 필터 옵션"
+  },
+  "collectorPopoverTitle": {
+    "message": "NotebookLM 분할 복사 · 옵션"
+  },
+  "collectorOptionsCloseAria": {
+    "message": "옵션 닫기"
+  },
+  "collectorFilterMeta": {
+    "message": "필터 후 $1개 / 전체 $2개"
+  },
+  "collectorTopCopyBtn": {
+    "message": "상위 $1 복사"
+  },
+  "collectorChunkCopyBtn": {
+    "message": "$1 복사 ($2개)"
+  },
+  "collectorNoVideos": {
+    "message": "복사할 영상이 없습니다."
+  },
+  "collectorNoSelectedVideos": {
+    "message": "선택된 영상이 없습니다."
+  },
+  "collectorCopiedToast": {
+    "message": "링크 $1개 복사 완료 ($2)"
+  },
+  "collectorSummaryCount": {
+    "message": "$1 · $2개"
+  },
+  "collectorSummarySelected": {
+    "message": "$1 · $2개 선택"
+  },
+  "collectorCopySelectedBtn": {
+    "message": "선택 복사 ($1개)"
+  },
+  "collectorCopyTop50Btn": {
+    "message": "링크 복사 (상위 50 · NotebookLM용)"
+  },
+  "collectorCopyCountBtn": {
+    "message": "링크 복사 ($1개 · NotebookLM용)"
+  },
+  "collectorCardSelectTitle": {
+    "message": "NotebookLM 수집 목록에 포함"
+  },
+  "popupOpenManager": {
+    "message": "큰 창에서 정리"
+  },
+  "popupSyncAction": {
+    "message": "구독 동기화"
+  },
+  "popupSyncButton": {
+    "message": "동기화"
+  },
+  "popupSyncRunButton": {
+    "message": "구독 동기화 실행"
+  },
+  "popupSettingsTitle": {
+    "message": "백업 & 디버그 설정"
+  },
+  "popupSettingsAria": {
+    "message": "백업 및 디버그 설정"
+  },
+  "popupSettingsClose": {
+    "message": "설정 닫기"
+  },
+  "popupLastSyncedLoading": {
+    "message": "마지막 동기화: 불러오는 중..."
+  },
+  "popupLastSyncedNone": {
+    "message": "마지막 동기화: 기록 없음"
+  },
+  "popupLastSyncedValue": {
+    "message": "마지막 동기화: $1"
+  },
+  "popupBackupTitle": {
+    "message": "JSON 백업 & 복원"
+  },
+  "popupImportModeLabel": {
+    "message": "가져오기 모드"
+  },
+  "popupImportModeMerge": {
+    "message": "병합 (기본)"
+  },
+  "popupImportModeOverwrite": {
+    "message": "전체 덮어쓰기"
+  },
+  "popupExportJson": {
+    "message": "JSON 내보내기"
+  },
+  "popupImportJson": {
+    "message": "JSON 가져오기"
+  },
+  "popupBackupExported": {
+    "message": "백업 파일($1)을 다운로드했습니다."
+  },
+  "popupBackupImported": {
+    "message": "백업 가져오기 완료 ($1) · 총 $2개 (+$3 추가, $4 유지/갱신)"
+  },
+  "popupLogsTitle": {
+    "message": "디버그 로그"
+  },
+  "popupLogLevelLabel": {
+    "message": "로그 레벨"
+  },
+  "popupLogLevelInfoDefault": {
+    "message": "INFO (기본)"
+  },
+  "popupLogLevelChanged": {
+    "message": "로그 레벨이 $1(으)로 변경되었습니다."
+  },
+  "popupLogUsage": {
+    "message": "active $1 KB / $3 KB · archive $2 KB / $3 KB"
+  },
+  "popupDownloadLogs": {
+    "message": "로그 다운로드 (.log)"
+  },
+  "popupClearLogs": {
+    "message": "로그 비우기"
+  },
+  "popupLogDownloaded": {
+    "message": "로그 파일($1)을 다운로드했습니다."
+  },
+  "popupLogCleared": {
+    "message": "디버그 로그를 비웠습니다."
+  },
+  "popupTabFav": {
+    "message": "★ 즐겨찾기"
+  },
+  "popupTabCat": {
+    "message": "📁 카테고리"
+  },
+  "popupTabLink": {
+    "message": "📋 링크 수집"
+  },
+  "popupFooterStats": {
+    "message": "구독 $1개 · 미분류 $2개"
+  },
+  "popupAssignHeader": {
+    "message": "$1 · 카테고리 지정"
+  },
+  "popupAssignCloseAria": {
+    "message": "카테고리 지정 닫기"
+  },
+  "popupAssignEmpty": {
+    "message": "카테고리가 없습니다. '📁 카테고리' 탭에서 먼저 추가해 주세요."
+  },
+  "popupRssButtonLabel": {
+    "message": "RSS"
+  },
+  "popupRssCopyTitle": {
+    "message": "최신 영상 링크(RSS) 복사"
+  },
+  "popupRssCopyAria": {
+    "message": "$1 최신 영상 RSS 복사"
+  },
+  "popupRssLatestCopyTitle": {
+    "message": "$1 최신 RSS 링크 복사"
+  },
+  "popupRssCopiedToast": {
+    "message": "\"$1\" RSS 링크 $2개 복사됨"
+  },
+  "popupRssEmptyToast": {
+    "message": "\"$1\" 복사할 최신 영상이 없습니다."
+  },
+  "popupFavEmptyNoSync": {
+    "message": "아직 동기화된 구독 채널이 없습니다. 하단 [동기화] 버튼으로 구독 목록을 가져오세요."
+  },
+  "popupFavEmptyNoFavs": {
+    "message": "즐겨찾기한 채널이 없습니다. 상단 검색창으로 채널을 찾거나 📁 카테고리에서 ★를 눌러 추가해 보세요."
+  },
+  "popupSearchNoMatch": {
+    "message": "검색 결과와 일치하는 채널이 없습니다."
+  },
+  "popupSectionFavMatches": {
+    "message": "즐겨찾기 ($1)"
+  },
+  "popupSectionAllMatches": {
+    "message": "전체 구독 검색 결과 ($1)"
+  },
+  "popupChipAllCategories": {
+    "message": "전체 카테고리"
+  },
+  "popupChipUncategorized": {
+    "message": "미분류 ($1)"
+  },
+  "popupBulkPickerTitle": {
+    "message": "\"$1\"에 채널 일괄 추가"
+  },
+  "popupBulkPickerCloseAria": {
+    "message": "채널 일괄 추가 닫기"
+  },
+  "popupBulkPickerSelectAll": {
+    "message": "검색 결과 $1개 전체 선택"
+  },
+  "popupBulkPickerNoSynced": {
+    "message": "동기화된 구독 채널이 없습니다."
+  },
+  "popupBulkPickerAlreadyIn": {
+    "message": "이미 포함"
+  },
+  "popupBulkPickerSubmit": {
+    "message": "선택한 $1개 담기"
+  },
+  "popupBulkPickerSearchPlaceholder": {
+    "message": "추가할 채널 검색 (초성 지원)..."
+  },
+  "popupBulkAssignSuccess": {
+    "message": "\"$1\"에 $2개 채널을 담았습니다."
+  },
+  "popupBulkAssignAlready": {
+    "message": "선택한 채널은 이미 \"$1\"에 포함되어 있습니다."
+  },
+  "popupUncatNone": {
+    "message": "미분류 채널이 없습니다."
+  },
+  "popupUncatNoMatch": {
+    "message": "검색 결과와 일치하는 미분류 채널이 없습니다."
+  },
+  "popupUncatBulkToggle": {
+    "message": "일괄 선택"
+  },
+  "popupUncatSelectCategoryAria": {
+    "message": "담을 카테고리 선택"
+  },
+  "popupUncatAssignButton": {
+    "message": "담기"
+  },
+  "popupBulkFavAdded": {
+    "message": "$1개 채널을 즐겨찾기에 추가했습니다."
+  },
+  "popupBulkFavAlready": {
+    "message": "선택한 채널은 이미 즐겨찾기에 등록되어 있습니다."
+  },
+  "popupCategoriesEmpty": {
+    "message": "아직 카테고리가 없습니다. 위 입력창에서 첫 카테고리를 만들어 보세요."
+  },
+  "popupCategoryCreated": {
+    "message": "카테고리 \"$1\" 추가됨"
+  },
+  "popupCategoryDeleted": {
+    "message": "카테고리가 삭제되었습니다."
+  },
+  "popupCategorySearchNoMatch": {
+    "message": "검색 결과와 일치하는 카테고리 채널이 없습니다."
+  },
+  "popupCategoryMembersEmpty": {
+    "message": "이 카테고리에 배정된 채널이 없습니다."
+  },
+  "popupCategorySearchMemberCount": {
+    "message": "$1/$2"
+  },
+  "rssTrackOnTitle": {
+    "message": "RSS 오늘 추적 켜짐 (클릭해 끄기)"
+  },
+  "rssTrackOffTitle": {
+    "message": "RSS 오늘 추적 꺼짐 (클릭해 켜기)"
+  },
+  "rssTrackOnAria": {
+    "message": "$1 RSS 오늘 추적 켜짐"
+  },
+  "rssTrackOffAria": {
+    "message": "$1 RSS 오늘 추적 꺼짐"
+  },
+  "popupRssTrackToggledOn": {
+    "message": "\"$1\" RSS 오늘 추적 켜짐"
+  },
+  "popupRssTrackToggledOff": {
+    "message": "\"$1\" RSS 오늘 추적 꺼짐"
+  },
+  "popupMoveUp": {
+    "message": "위로 이동"
+  },
+  "popupMoveUpAria": {
+    "message": "$1 위로 이동"
+  },
+  "popupMoveDown": {
+    "message": "아래로 이동"
+  },
+  "popupMoveDownAria": {
+    "message": "$1 아래로 이동"
+  },
+  "popupEditCategory": {
+    "message": "이름/색상 수정"
+  },
+  "popupEditCategoryAria": {
+    "message": "$1 수정"
+  },
+  "popupEditCategoryInputAria": {
+    "message": "카테고리 이름 수정"
+  },
+  "popupDeleteCategory": {
+    "message": "카테고리 삭제"
+  },
+  "popupDeleteCategoryAria": {
+    "message": "$1 삭제"
+  },
+  "popupDeleteCategoryConfirm": {
+    "message": "\"$1\" 카테고리를 삭제할까요? (채널 구독은 유지됩니다)"
+  },
+  "popupCategoryBulkAddBtn": {
+    "message": "채널 일괄 추가"
+  },
+  "popupLinkViewAria": {
+    "message": "링크 수집 보기"
+  },
+  "popupSubtabCurrentPage": {
+    "message": "현재 페이지"
+  },
+  "popupSubtabTodayKst": {
+    "message": "오늘 신규 (KST)"
+  },
+  "popupTodayRefreshLoading": {
+    "message": "불러오는 중..."
+  },
+  "popupTodayRefresh": {
+    "message": "새로고침"
+  },
+  "popupTodayTrackedCount": {
+    "message": "추적 채널 $1개"
+  },
+  "popupTodayFetchedAt": {
+    "message": "갱신 $1"
+  },
+  "popupTodayFailedCount": {
+    "message": "실패 $1개"
+  },
+  "popupTodayScopeFavorites": {
+    "message": "⭐ 즐겨찾기"
+  },
+  "popupTodayScopeTrackedCats": {
+    "message": "추적 카테고리 전체"
+  },
+  "popupTodayScopeSingleCat": {
+    "message": "특정 카테고리 선택 ▾"
+  },
+  "popupTodayNoCategories": {
+    "message": "생성된 카테고리가 없습니다. '📁 카테고리' 탭에서 먼저 만들어 주세요."
+  },
+  "popupTodayCatSelectAria": {
+    "message": "오늘 신규 필터 카테고리 선택"
+  },
+  "popupTodayUntrackedPrompt": {
+    "message": "\"$1\"은(는) RSS 오늘 추적이 꺼져 있습니다."
+  },
+  "popupTodayEnableTrackBtn": {
+    "message": "🔔 추적 켜기"
+  },
+  "popupTodayFetchingRss": {
+    "message": "즐겨찾기·추적 카테고리의 RSS 피드를 조회 중..."
+  },
+  "popupTodayCopyTopBtn": {
+    "message": "오늘 신규 링크 복사 (NotebookLM용 · 상위 $1)"
+  },
+  "popupTodayCopyCountBtn": {
+    "message": "오늘 신규 링크 복사 (NotebookLM용 · $1개)"
+  },
+  "popupChunkCopySuffix": {
+    "message": "$1개 복사"
+  },
+  "popupTodayCopySuccessLabel": {
+    "message": "오늘 신규 링크"
+  },
+  "popupPageCopySuccessLabel": {
+    "message": "링크"
+  },
+  "popupCopiedVideosToast": {
+    "message": "$1 $2개 복사 완료 ($3)"
+  },
+  "popupTodayEmptyDefault": {
+    "message": "오늘(KST) 업로드된 신규 영상이 없습니다."
+  },
+  "popupTodayEmptyNoTracked": {
+    "message": "즐겨찾기 채널이나 RSS 오늘 추적(🔔)이 켜진 카테고리가 없습니다."
+  },
+  "popupTodayEmptyNoFavs": {
+    "message": "즐겨찾기한 채널이 없습니다."
+  },
+  "popupTodayEmptyNoTrackedCats": {
+    "message": "RSS 오늘 추적(🔔)이 켜진 카테고리가 없습니다. 📁 카테고리 탭에서 🔔를 켜주세요."
+  },
+  "popupTodayEmptyKeyword": {
+    "message": "검색어와 일치하는 오늘 신규 영상이 없습니다."
+  },
+  "popupTodayVideosHeading": {
+    "message": "오늘 신규 영상 ($1개)"
+  },
+  "popupTagShorts": {
+    "message": "Shorts"
+  },
+  "popupTagLive": {
+    "message": "라이브"
+  },
+  "popupTagAd": {
+    "message": "광고"
+  },
+  "popupPageDetect": {
+    "message": "다시 감지"
+  },
+  "popupPageReading": {
+    "message": "현재 유튜브 탭의 영상을 읽는 중..."
+  },
+  "popupPageUnsupportedGuide": {
+    "message": "유튜브 검색(/results), 채널 동영상(/videos), 재생목록(/playlist) 페이지에서 열면 영상 링크를 자동으로 수집합니다."
+  },
+  "popupPageSummary": {
+    "message": "감지된 영상 $1개 · 필터 후 $2개"
+  },
+  "popupPageAutoLoading": {
+    "message": "자동 불러오는 중..."
+  },
+  "popupFormatGroupAria": {
+    "message": "복사 출력 형식"
+  },
+  "popupPageTop10": {
+    "message": "상위 10"
+  },
+  "popupPageTop20": {
+    "message": "상위 20"
+  },
+  "popupPageEmptyChunk": {
+    "message": "1~50개 복사"
+  },
+  "popupPageNoMatch": {
+    "message": "현재 필터 조건과 일치하는 영상이 없습니다."
+  },
+  "popupPageVideoListHeading": {
+    "message": "영상 목록 ($1개)"
+  },
+  "popupSearchVideosPlaceholder": {
+    "message": "영상 제목 키워드 필터 (초성 지원)..."
+  },
+  "managerViewsHeading": {
+    "message": "구독 보기"
+  },
+  "managerViewAll": {
+    "message": "전체 구독"
+  },
+  "managerViewUncat": {
+    "message": "미분류"
+  },
+  "managerViewFav": {
+    "message": "★ 즐겨찾기"
+  },
+  "managerViewFallbackCat": {
+    "message": "카테고리"
+  },
+  "managerSelectAllVisibleCount": {
+    "message": "표시된 $1개 전체 선택"
+  },
+  "managerFilteredCount": {
+    "message": "$1 / $2개"
+  },
+  "managerEmptyNoSync": {
+    "message": "아직 동기화된 구독 채널이 없습니다. 좌측 상단 [동기화] 버튼으로 구독 목록을 가져오세요."
+  },
+  "managerEmptyNoMatch": {
+    "message": "표시할 채널이 없습니다."
+  },
+  "managerBulkTargetAria": {
+    "message": "일괄 작업 대상 카테고리"
+  },
+  "managerBulkAddCategory": {
+    "message": "카테고리에 넣기"
+  },
+  "managerBulkRemoveCategory": {
+    "message": "카테고리에서 빼기"
+  },
+  "managerBulkAddFav": {
+    "message": "★ 즐겨찾기 추가"
+  },
+  "managerBulkRemoveFav": {
+    "message": "☆ 즐겨찾기 해제"
+  },
+  "managerBulkRemovedCount": {
+    "message": "\"$1\"에서 $2개 채널을 뺐습니다."
+  },
+  "managerBulkRemoveNone": {
+    "message": "\"$1\"에 포함된 채널이 없었습니다."
+  },
+  "managerBulkFavRemovedCount": {
+    "message": "$1개 채널의 즐겨찾기를 해제했습니다."
+  },
+  "managerBulkFavRemoveNone": {
+    "message": "선택한 채널 중 즐겨찾기된 항목이 없었습니다."
+  },
+  "errRssHttpStatus": {
+    "message": "RSS 불러오기 실패 (HTTP $1)"
+  },
+  "errRssNetwork": {
+    "message": "RSS 네트워크 오류가 발생했습니다."
+  },
+  "errInvalidChannelId": {
+    "message": "올바른 유튜브 채널 ID가 아닙니다."
+  },
+  "errCategoryNameEmpty": {
+    "message": "카테고리 이름을 입력해 주세요."
+  },
+  "errInvalidCategoryColor": {
+    "message": "올바른 카테고리 색상이 아닙니다."
+  },
+  "errCategoryNotFound": {
+    "message": "카테고리를 찾을 수 없습니다."
+  },
+  "errChannelNotFound": {
+    "message": "채널을 찾을 수 없습니다."
+  },
+  "errInvalidRuntimeMessage": {
+    "message": "올바르지 않은 확장 프로그램 메시지입니다."
+  },
+  "errInvalidRuntimeResponse": {
+    "message": "확장 프로그램 응답 형식이 올바르지 않습니다."
+  },
+  "errBackgroundGeneric": {
+    "message": "백그라운드 처리 중 오류가 발생했습니다."
+  },
+  "errUnexpectedChannelsResponse": {
+    "message": "구독 페이지에서 올바른 응답을 받지 못했습니다."
+  },
+  "errOpenChannelsPageFailed": {
+    "message": "유튜브 구독 페이지를 열지 못했습니다."
+  },
+  "errUnexpectedSyncResponse": {
+    "message": "동기화 저장 응답이 올바르지 않습니다."
+  },
+  "errSyncFailed": {
+    "message": "구독 동기화에 실패했습니다."
+  },
+  "errSyncRequestFailed": {
+    "message": "동기화 요청 실패"
+  },
+  "errReloadYouTubeTab": {
+    "message": "현재 유튜브 탭을 새로고침(F5)한 뒤 다시 시도해 주세요."
+  },
+  "errBackupMalformedJson": {
+    "message": "JSON 형식이 올바르지 않습니다: $1"
+  },
+  "errBackupUnsupportedSchema": {
+    "message": "지원하지 않는 백업 스키마 버전입니다 (지원 버전: $1)."
+  },
+  "errBackupInvalidSchema": {
+    "message": "백업 파일 구조가 올바르지 않습니다."
+  },
+  "errUpsertChannel": {
+    "message": "채널 등록 실패"
+  },
+  "errToggleFavorite": {
+    "message": "즐겨찾기 변경 실패"
+  },
+  "errToggleFavoriteGeneric": {
+    "message": "즐겨찾기 변경 중 오류가 발생했습니다."
+  },
+  "errSaveCategories": {
+    "message": "분류 저장 실패"
+  },
+  "errCreateCategory": {
+    "message": "카테고리 생성 실패"
+  },
+  "errUpdateCategory": {
+    "message": "카테고리 수정 실패"
+  },
+  "errReorderCategory": {
+    "message": "카테고리 순서 변경 실패"
+  },
+  "errDeleteCategory": {
+    "message": "카테고리 삭제 실패"
+  },
+  "errAssignCategory": {
+    "message": "분류 할당 실패"
+  },
+  "errFetchRss": {
+    "message": "최신 영상 RSS를 불러오지 못했습니다."
+  },
+  "errCopyRss": {
+    "message": "RSS 링크 복사 중 오류가 발생했습니다."
+  },
+  "errLoadState": {
+    "message": "상태를 불러오지 못했습니다."
+  },
+  "errSetCategories": {
+    "message": "카테고리 지정 실패"
+  },
+  "errBulkAssignCategory": {
+    "message": "일괄 분류 실패"
+  },
+  "errBulkSetFavorite": {
+    "message": "즐겨찾기 일괄 변경 실패"
+  },
+  "errUpdateRssTrack": {
+    "message": "RSS 추적 설정 변경 실패"
+  },
+  "errFetchTodayRss": {
+    "message": "오늘 신규 RSS를 불러오지 못했습니다."
+  },
+  "errCollectPageVideos": {
+    "message": "페이지 영상을 읽지 못했습니다."
+  },
+  "errExportBackup": {
+    "message": "백업 내보내기 실패"
+  },
+  "errImportBackup": {
+    "message": "백업 가져오기에 실패했습니다."
+  },
+  "errReadBackupFile": {
+    "message": "JSON 파일 읽기 실패"
+  },
+  "errFetchLogs": {
+    "message": "로그 조회에 실패했습니다."
+  }
+}

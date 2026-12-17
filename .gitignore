@@ -1,0 +1,12 @@
+node_modules/
+dist/
+dist-chrome/
+release/*
+.scratch/
+coverage/
+*.xpi
+!release/*.xpi
+*.zip
+*.tsbuildinfo
+.DS_Store
+Thumbs.db
