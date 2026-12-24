@@ -30,7 +30,7 @@ Firefox(MV3)와 Chrome/Chromium(MV3) 멀티 타겟 빌드를 지원하며 한국
 ## 설치 방법
 
 ### Firefox (데스크톱 v140.0+)
-1. 저장소에 포함된 AMO 서명 패키지 [`release/d6b329fafc7f4686acd7-0.1.0.xpi`](./release/d6b329fafc7f4686acd7-0.1.0.xpi)를 다운로드합니다.
+1. 저장소에 포함된 AMO 서명 패키지 [`release/d6b329fafc7f4686acd7-0.1.1.xpi`](./release/d6b329fafc7f4686acd7-0.1.1.xpi)를 다운로드합니다.
 2. Firefox 주소창에 `about:addons`를 입력한 뒤 우측 상단 톱니바퀴(⚙) → **파일에서 부가 기능 설치...**에서 `.xpi` 파일을 선택해 설치합니다. *(열린 Firefox 창으로 `.xpi`를 드래그 앤 드롭해도 설치됩니다.)*
 - **개발 중 임시 로드:** `npm run build:firefox` 실행 후 `about:debugging#/runtime/this-firefox` → **임시 부가 기능 로드**에서 `dist/manifest.json` 선택
 
