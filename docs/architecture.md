@@ -51,8 +51,8 @@ src/
 │
 ├── background/             # 백그라운드 서비스/워커 (index.ts, coordinator.ts, storage-store.ts, rss-service.ts)
 ├── content/                # 유튜브 DOM 조립 & 페이지 브리지 (index, page-lifecycle, page-bridge, page-bridge-protocol, sidebar, collector, launcher, inline-controls, sync, state-store, youtube-dom)
-├── manager/                # 전체 탭 구독 대시보드 조립 전용 (index.ts: createManagerController)
-└── popup/                  # 380px 툴바 팝업 조립 전용 (index, state, shell, favorites-tab, categories-tab, link-tab, settings-drawer)
+├── manager/                # 전체 탭 구독 대시보드 조립 전용 (index.ts: createManagerController, settings-view.ts: createManagerSettingsView)
+└── popup/                  # 380px 툴바 팝업 조립 전용 (index, state, shell, favorites-tab, categories-tab, link-tab)
 
 public/
 ├── manifest.json           # 기본 Firefox MV3 매니페스트 (`__MSG_*__`, UUID `gecko.id`, `strict_min_version: "140.0"`, `data_collection_permissions`, Chrome 빌드 시 `manifest-builder.mjs`가 변환)

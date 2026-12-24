@@ -23,7 +23,7 @@ import {
 export type BackupImportMode = "merge" | "overwrite";
 export type CategoryReorderDirection = "up" | "down";
 export type BulkCategoryAssignMode = "add" | "remove";
-export type ManagerInitialView = "all" | "uncat" | "fav";
+export type ManagerInitialView = "all" | "uncat" | "fav" | "settings";
 
 export type RuntimeMessage =
   | { type: "TUBESHELF_TRIGGER_SYNC" }
@@ -276,7 +276,12 @@ function parseScannedChannelArray(input: unknown): ScannedChannel[] | null {
 }
 
 function isManagerInitialView(value: unknown): value is ManagerInitialView {
-  return value === "all" || value === "uncat" || value === "fav";
+  return (
+    value === "all" ||
+    value === "uncat" ||
+    value === "fav" ||
+    value === "settings"
+  );
 }
 
 function parseRssVideoEntry(item: unknown): RssVideoEntry | null {

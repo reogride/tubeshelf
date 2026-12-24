@@ -1,6 +1,6 @@
 {
   "name": "tubeshelf-firefox",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": true,
   "type": "module",
   "description": "Firefox add-on for categorizing YouTube subscriptions, favorites quick-access, KST today RSS feed, and NotebookLM link collection.",

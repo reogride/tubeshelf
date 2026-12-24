@@ -12,6 +12,10 @@ Uses the five default canonical triage labels (`needs-triage`, `needs-info`, `re
 
 Single-context layout (`GLOSSARY.md` and `docs/adr/` at the repo root). See `docs/agents/domain.md`.
 
+### Browser popup lifecycle
+
+Ephemeral `action.default_popup` unloads on focus loss in Firefox and Chrome — route `<input type="file">`, OS pickers, and window-switching flows to the persistent `manager/index.html` tab. Read `docs/agents/popup-lifecycle.md` whenever adding or modifying UI in `src/popup/`, file import/upload flows, or native pickers/dialogs.
+
 ## Workflow
 
 - **Planning, specs, tickets & domain docs (Matt Pocock skills):** Track specs at `.scratch/<feature-slug>/spec.md`, implementation tickets at `.scratch/<feature-slug>/issues/<NN>-<slug>.md`, and domain decisions in `GLOSSARY.md` and `docs/adr/` (`grilling`, `to-spec`, `to-tickets`, `domain-modeling`, `code-review`).

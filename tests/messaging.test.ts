@@ -375,6 +375,15 @@ describe("runtime messaging validation", () => {
       type: "TUBESHELF_OPEN_MANAGER",
       view: "uncat",
     });
+    expect(
+      parseRuntimeMessage({
+        type: "TUBESHELF_OPEN_MANAGER",
+        view: "settings",
+      }),
+    ).toEqual({
+      type: "TUBESHELF_OPEN_MANAGER",
+      view: "settings",
+    });
     expect(parseRuntimeMessage({ type: "TUBESHELF_OPEN_MANAGER" })).toEqual({
       type: "TUBESHELF_OPEN_MANAGER",
     });

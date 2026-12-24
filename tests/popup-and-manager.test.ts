@@ -141,6 +141,8 @@ class FakeElement extends FakeNode {
   id = "";
   type = "";
   value = "";
+  accept = "";
+  files?: Array<{ name?: string; text: () => Promise<string> }>;
   placeholder = "";
   title = "";
   href = "";
@@ -409,6 +411,7 @@ function createFakeDomEnvironment(initialSearch = ""): {
   doc: Document;
   win: Window;
   root: FakeElement;
+  replacedUrls: string[];
 } {
   const documentElement = new FakeElement("html");
   const body = new FakeElement("body");
@@ -452,9 +455,21 @@ function createFakeDomEnvironment(initialSearch = ""): {
     },
   };
 
+  const replacedUrls: string[] = [];
   const winListeners = new Map<string, Array<(event: unknown) => void>>();
   const winObj = {
-    location: { search: initialSearch },
+    location: { pathname: "/manager/index.html", search: initialSearch },
+    history: {
+      replaceState: (
+        _data: unknown,
+        _unused: string,
+        url?: string | URL | null,
+      ) => {
+        if (url !== undefined && url !== null) {
+          replacedUrls.push(String(url));
+        }
+      },
+    },
     matchMedia: () => ({ matches: false }),
     addEventListener: (type: string, fn: (event: unknown) => void) => {
       const list = winListeners.get(type) ?? [];
@@ -476,7 +491,7 @@ function createFakeDomEnvironment(initialSearch = ""): {
   vi.stubGlobal("document", doc);
   vi.stubGlobal("window", win);
 
-  return { doc, win, root };
+  return { doc, win, root, replacedUrls };
 }
 
 function createInMemoryUiHarness(initialTabs: ExtensionTabInfo[] = []): {
@@ -700,7 +715,7 @@ describe("PopupController integration", () => {
     vi.unstubAllGlobals();
   });
 
-  it("loads state, creates categories, defers external updates during inline edit, collects page links, and saves log level", async () => {
+  it("loads state, creates categories, defers external updates during inline edit, collects page links, opens manager settings, and triggers sync", async () => {
     const { doc, win, root } = createFakeDomEnvironment();
     const harness = createInMemoryUiHarness([
       {
@@ -867,27 +882,34 @@ describe("PopupController integration", () => {
       "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
     );
 
-    // Open Settings drawer and update log level
+    // Clicking settings button opens Manager directly at ?view=settings
     const settingsBtn = root.querySelector(
       `[aria-label="${t("popupSettingsTitle")}"]`,
     );
+    expect(settingsBtn).not.toBeNull();
     settingsBtn?.click();
+    await flushMicrotasks();
 
-    const logSelect = root.querySelector("#ts-log-level");
-    expect(logSelect).not.toBeNull();
-    if (logSelect) {
-      logSelect.value = "DEBUG";
-      logSelect.dispatchEvent({ type: "change" });
-      await flushMicrotasks();
-    }
+    expect(harness.openedTabs).toContain(
+      "moz-extension://test-uuid/manager/index.html?view=settings",
+    );
 
-    const logStateResp = await harness.coordinator.handleMessage({
-      type: "TUBESHELF_GET_STATE",
-    });
-    expect(logStateResp.ok).toBe(true);
-    if (logStateResp.ok && "state" in logStateResp) {
-      expect(logStateResp.state.preferences.logLevel).toBe("DEBUG");
-    }
+    // Clicking sync button updates status banner with sync notice
+    const footerSyncBtn = root
+      .querySelector(".ts-footer")
+      ?.querySelector(".ts-btn");
+    expect(footerSyncBtn).not.toBeNull();
+    footerSyncBtn?.click();
+    await flushMicrotasks();
+
+    const statusBanner = root.querySelector(".ts-status");
+    expect(statusBanner?.hidden).toBe(false);
+    expect(statusBanner?.textContent).toBe(
+      formatSyncTriggerNotice({
+        status: "opened_channels_page",
+        tabId: 201,
+      }).message,
+    );
 
     controller.dispose();
   });
@@ -1002,6 +1024,376 @@ describe("ManagerController integration", () => {
       tabId: 200,
     }).message;
     expect(harness.toasts).toContain(expectedNotice);
+
+    controller.dispose();
+  });
+
+  it("opens ?view=settings with 3 cards, imports overwrite & merge backups, exports JSON, manages logs, and switches back to channels", async () => {
+    const { doc, win, root, replacedUrls } =
+      createFakeDomEnvironment("?view=settings");
+    const harness = createInMemoryUiHarness();
+
+    const seeded = createDefaultState();
+    seeded.channels = [
+      {
+        id: CH_ALPHA,
+        name: "Old Alpha",
+        handle: "@oldalpha",
+        url: `https://www.youtube.com/channel/${CH_ALPHA}`,
+        avatarUrl: "",
+        categoryIds: [],
+        favorite: false,
+        addedAt: "2026-01-01T00:00:00.000Z",
+        updatedAt: "2026-01-01T00:00:00.000Z",
+      },
+    ];
+    await harness.localStorage.set({
+      [STATE_STORAGE_KEY]: seeded,
+    });
+
+    const downloads: Array<{
+      content: string;
+      mimeType: string;
+      filename: string;
+    }> = [];
+
+    const controller = createManagerController({
+      root: root as unknown as HTMLElement,
+      doc,
+      win,
+      transport: harness.transport,
+      stateStore: harness.stateStore,
+      toast: harness.toast,
+      now: () => new Date("2026-12-24T03:00:00.000Z"),
+      downloadFile: (content, mimeType, filename) => {
+        downloads.push({ content, mimeType, filename });
+      },
+    });
+
+    await controller.start();
+
+    // Settings view hides channel toolbar/count and renders all 3 cards
+    const toolbar = root.querySelector(".ts-mgr-toolbar-controls");
+    const viewCount = root.querySelector(".ts-mgr-view-count");
+    expect(toolbar?.hidden).toBe(true);
+    expect(viewCount?.hidden).toBe(true);
+    expect(root.querySelectorAll(".ts-mgr-settings-card")).toHaveLength(3);
+
+    // Import overwrite backup JSON via #ts-import-mode + #ts-import-file
+    const modeSelect = root.querySelector("#ts-import-mode");
+    const fileInput = root.querySelector("#ts-import-file");
+    expect(modeSelect).not.toBeNull();
+    expect(fileInput).not.toBeNull();
+    expect(fileInput?.tabIndex).toBe(-1);
+    expect(fileInput?.getAttribute("aria-hidden")).toBe("true");
+
+    const overwriteBackup = {
+      schemaVersion: 1,
+      channels: [
+        {
+          id: CH_BETA,
+          name: "Imported Beta",
+          handle: "@beta",
+          url: `https://www.youtube.com/channel/${CH_BETA}`,
+          avatarUrl: "",
+          favorite: true,
+          categoryIds: ["cat_1"],
+          addedAt: "2026-12-08T00:00:00.000Z",
+          updatedAt: "2026-12-08T00:00:00.000Z",
+        },
+        {
+          id: CH_OFFSCREEN,
+          name: "Imported Gamma",
+          handle: "@gamma",
+          url: `https://www.youtube.com/channel/${CH_OFFSCREEN}`,
+          avatarUrl: "",
+          favorite: false,
+          categoryIds: [],
+          addedAt: "2026-12-08T00:00:00.000Z",
+          updatedAt: "2026-12-08T00:00:00.000Z",
+        },
+      ],
+      categories: [
+        {
+          id: "cat_1",
+          name: "Imported Cat",
+          color: "#3EA6FF",
+          order: 0,
+          trackRssToday: false,
+        },
+      ],
+      preferences: {
+        logLevel: "INFO",
+        excludeShortsByDefault: true,
+        lastSyncedAt: "2026-12-08T13:26:03.099Z",
+      },
+    };
+
+    if (modeSelect && fileInput) {
+      modeSelect.value = "overwrite";
+      fileInput.files = [
+        {
+          name: "backup-overwrite.json",
+          text: async () => JSON.stringify(overwriteBackup),
+        },
+      ];
+      fileInput.dispatchEvent({ type: "change" });
+      await flushMicrotasks();
+      expect(fileInput.value).toBe("");
+    }
+
+    const afterOverwrite = await harness.coordinator.handleMessage({
+      type: "TUBESHELF_GET_STATE",
+    });
+    expect(afterOverwrite.ok).toBe(true);
+    if (afterOverwrite.ok && "state" in afterOverwrite) {
+      expect(afterOverwrite.state.channels.map((ch) => ch.id)).toEqual([
+        CH_BETA,
+        CH_OFFSCREEN,
+      ]);
+      expect(afterOverwrite.state.categories.map((c) => c.name)).toEqual([
+        "Imported Cat",
+      ]);
+    }
+
+    const navCounts = root.querySelectorAll(".ts-mgr-nav-count");
+    expect(navCounts[0]?.textContent).toBe("2");
+    expect(navCounts[1]?.textContent).toBe("1");
+    expect(navCounts[2]?.textContent).toBe("1");
+
+    const statusBanner = root.querySelector(".ts-mgr-status");
+    expect(statusBanner?.hidden).toBe(false);
+    expect(statusBanner?.textContent).toBe(
+      t("popupBackupImported", [t("popupImportModeOverwrite"), 2, 2, 0]),
+    );
+
+    // Import merge backup JSON
+    const mergeBackup = {
+      ...overwriteBackup,
+      channels: [
+        {
+          id: CH_ALPHA,
+          name: "Merged Alpha",
+          handle: "@mergedalpha",
+          url: `https://www.youtube.com/channel/${CH_ALPHA}`,
+          avatarUrl: "",
+          favorite: false,
+          categoryIds: [],
+          addedAt: "2026-12-09T00:00:00.000Z",
+          updatedAt: "2026-12-09T00:00:00.000Z",
+        },
+      ],
+    };
+    if (modeSelect && fileInput) {
+      modeSelect.value = "merge";
+      fileInput.files = [
+        {
+          name: "backup-merge.json",
+          text: async () => JSON.stringify(mergeBackup),
+        },
+      ];
+      fileInput.dispatchEvent({ type: "change" });
+      await flushMicrotasks();
+    }
+
+    expect(root.querySelectorAll(".ts-mgr-nav-count")[0]?.textContent).toBe(
+      "3",
+    );
+    expect(statusBanner?.textContent).toBe(
+      t("popupBackupImported", [t("popupImportModeMerge"), 3, 1, 2]),
+    );
+
+    // Export JSON backup
+    const backupButtons = root
+      .querySelectorAll(".ts-mgr-settings-card")[1]
+      ?.querySelectorAll(".ts-btn");
+    backupButtons?.[0]?.click();
+    await flushMicrotasks();
+    expect(downloads[0]?.mimeType).toBe("application/json");
+    expect(downloads[0]?.filename).toMatch(
+      /^tubeshelf-backup-\d{4}-\d{2}-\d{2}\.json$/,
+    );
+
+    // Change log level, download logs, and clear logs
+    const logSelect = root.querySelector("#ts-log-level");
+    if (logSelect) {
+      logSelect.value = "DEBUG";
+      logSelect.dispatchEvent({ type: "change" });
+      await flushMicrotasks();
+    }
+    const logStateResp = await harness.coordinator.handleMessage({
+      type: "TUBESHELF_GET_STATE",
+    });
+    expect(logStateResp.ok).toBe(true);
+    if (logStateResp.ok && "state" in logStateResp) {
+      expect(logStateResp.state.preferences.logLevel).toBe("DEBUG");
+    }
+
+    const logButtons = root
+      .querySelectorAll(".ts-mgr-settings-card")[2]
+      ?.querySelectorAll(".ts-btn");
+    logButtons?.[0]?.click();
+    await flushMicrotasks();
+    expect(downloads[1]?.mimeType).toBe("text/plain;charset=utf-8");
+    expect(downloads[1]?.filename).toBe("tubeshelf-logs-2026-12-24.log");
+
+    logButtons?.[1]?.click();
+    await flushMicrotasks();
+    expect(statusBanner?.textContent).toBe(t("popupLogCleared"));
+
+    // Switch back to All Subscriptions view and confirm toolbar & cards return
+    const headerSettingsBtn = root.querySelector(".ts-mgr-header-btn");
+    expect(headerSettingsBtn?.getAttribute("aria-current")).toBe("page");
+
+    const navButtons = root.querySelectorAll(".ts-mgr-nav-item");
+    navButtons[0]?.click();
+    expect(headerSettingsBtn?.getAttribute("aria-current")).toBe("false");
+    expect(replacedUrls).toContain("/manager/index.html");
+    expect(toolbar?.hidden).toBe(false);
+    expect(viewCount?.hidden).toBe(false);
+    expect(root.querySelectorAll(".ts-mgr-card")).toHaveLength(3);
+
+    // Switch back to settings via header gear button (status banner clears on re-entry)
+    headerSettingsBtn?.click();
+    expect(headerSettingsBtn?.getAttribute("aria-current")).toBe("page");
+    expect(replacedUrls).toContain("/manager/index.html?view=settings");
+    expect(statusBanner?.hidden).toBe(true);
+    expect(toolbar?.hidden).toBe(true);
+    expect(root.querySelectorAll(".ts-mgr-settings-card")).toHaveLength(3);
+
+    controller.dispose();
+  });
+
+  it("handles invalid/unreadable backups, reverts failed log level changes, and disables both sync buttons while syncing", async () => {
+    const { doc, win, root } = createFakeDomEnvironment("?view=settings");
+    const harness = createInMemoryUiHarness();
+
+    const seeded = createDefaultState();
+    seeded.channels = [
+      {
+        id: CH_ALPHA,
+        name: "Alpha Kept",
+        handle: "@alpha",
+        url: `https://www.youtube.com/channel/${CH_ALPHA}`,
+        avatarUrl: "",
+        categoryIds: [],
+        favorite: false,
+        addedAt: "2026-01-01T00:00:00.000Z",
+        updatedAt: "2026-01-01T00:00:00.000Z",
+      },
+    ];
+    await harness.localStorage.set({
+      [STATE_STORAGE_KEY]: seeded,
+    });
+
+    let syncPromiseResolve: () => void = () => {};
+    const customTransport: RuntimeTransport = async (message) => {
+      if (message.type === "TUBESHELF_SET_LOG_LEVEL") {
+        return { ok: false, error: t("errBackgroundGeneric") };
+      }
+      if (message.type === "TUBESHELF_TRIGGER_SYNC") {
+        await new Promise<void>((resolve) => {
+          syncPromiseResolve = resolve;
+        });
+        return {
+          ok: true,
+          type: "TUBESHELF_TRIGGER_SYNC",
+          result: { status: "opened_channels_page", tabId: 301 },
+        };
+      }
+      return harness.transport(message);
+    };
+
+    const controller = createManagerController({
+      root: root as unknown as HTMLElement,
+      doc,
+      win,
+      transport: customTransport,
+      stateStore: harness.stateStore,
+      toast: harness.toast,
+    });
+
+    await controller.start();
+
+    const fileInput = root.querySelector("#ts-import-file");
+    const statusBanner = root.querySelector(".ts-mgr-status");
+    expect(fileInput).not.toBeNull();
+    expect(statusBanner).not.toBeNull();
+
+    // 1. Malformed backup JSON shows error banner and preserves existing channel
+    if (fileInput) {
+      fileInput.files = [
+        {
+          name: "broken.json",
+          text: async () => "{broken",
+        },
+      ];
+      fileInput.dispatchEvent({ type: "change" });
+      await flushMicrotasks();
+    }
+    expect(statusBanner?.hidden).toBe(false);
+    expect(statusBanner?.dataset.tone).toBe("error");
+    expect(root.querySelectorAll(".ts-mgr-nav-count")[0]?.textContent).toBe(
+      "1",
+    );
+
+    // 2. Rejected file.text() shows localized read error banner
+    if (fileInput) {
+      fileInput.files = [
+        {
+          name: "unreadable.json",
+          text: async () => {
+            throw new Error("disk error");
+          },
+        },
+      ];
+      fileInput.dispatchEvent({ type: "change" });
+      await flushMicrotasks();
+    }
+    expect(statusBanner?.hidden).toBe(false);
+    expect(statusBanner?.dataset.tone).toBe("error");
+    expect(statusBanner?.textContent).toBe(t("errReadBackupFile"));
+
+    // 3. Failed TUBESHELF_SET_LOG_LEVEL reverts select value to persisted INFO
+    const logSelect = root.querySelector("#ts-log-level");
+    expect(logSelect).not.toBeNull();
+    if (logSelect) {
+      logSelect.value = "TRACE";
+      logSelect.dispatchEvent({ type: "change" });
+      await flushMicrotasks();
+      expect(logSelect.value).toBe("INFO");
+    }
+    expect(statusBanner?.dataset.tone).toBe("error");
+    expect(statusBanner?.textContent).toBe(t("errBackgroundGeneric"));
+
+    // 4. Both sidebar and settings-card sync buttons disable in lockstep during in-flight sync
+    const sidebarSyncBtn = root
+      .querySelector(".ts-mgr-brand-row")
+      ?.querySelector(".ts-btn");
+    const cardSyncBtn = root
+      .querySelectorAll(".ts-mgr-settings-card")[0]
+      ?.querySelector(".ts-btn");
+    expect(sidebarSyncBtn).not.toBeNull();
+    expect(cardSyncBtn).not.toBeNull();
+
+    cardSyncBtn?.click();
+    await Promise.resolve();
+
+    expect(sidebarSyncBtn?.disabled).toBe(true);
+    expect(cardSyncBtn?.disabled).toBe(true);
+
+    syncPromiseResolve();
+    await flushMicrotasks();
+
+    expect(sidebarSyncBtn?.disabled).toBe(false);
+    expect(cardSyncBtn?.disabled).toBe(false);
+    expect(statusBanner?.dataset.tone).toBe("info");
+    expect(statusBanner?.textContent).toBe(
+      formatSyncTriggerNotice({
+        status: "opened_channels_page",
+        tabId: 301,
+      }).message,
+    );
 
     controller.dispose();
   });

@@ -59,7 +59,7 @@ After `npm run verify` reports `PASS`:
    - **F2 (Sidebar & Quick Launcher):** Confirm left sidebar shows `★ 즐겨찾기` & collapsible `📁 카테고리`, channels open `/videos`, and `Alt+Y` opens the Spotlight launcher (`↑↓`, `Enter`, `S`, `C`, Korean chosung search like `ㄱㅂ`).
    - **F3 (Link Collector):** Open `/results`, `/@channel/videos`, `/playlist`; test `Shorts 제외` (default ON), `더 불러오기`, chunk copy (`1~50`), and Popup `📋 링크 수집` -> `현재 페이지`.
    - **F4 (KST Today RSS):** Enable `🔔` on a category, verify `오늘 +N` badges in sidebar/popup and copy links in Popup `📋 링크 수집` -> `오늘 신규 (KST)`.
-   - **F5 (Backup, Logs, Locale):** Test JSON Export/Import (`merge` / `overwrite`), 6-level log download (`.log`) & clear, and verify Korean/English localization.
+   - **F5 (Backup, Logs, Locale):** Click Popup `[⚙]` and verify it opens `manager/index.html?view=settings` directly in one step; test JSON Export/Import (`merge` / `overwrite`), 6-level log download (`.log`) & clear, and verify Korean/English localization.
 
 ---
 

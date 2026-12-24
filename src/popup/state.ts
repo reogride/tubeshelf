@@ -2,7 +2,6 @@ import {
   CATEGORY_COLORS,
   type ChannelRecord,
   type CollectorPageSnapshot,
-  formatKstTimestamp,
   getSortedCategories,
   type KstTodayFilterScope,
   type KstTodaySummary,
@@ -30,7 +29,6 @@ export interface PopupUiState {
   state: TubeShelfState | null;
   activeTab: PopupTab;
   query: string;
-  settingsOpen: boolean;
   catFilterMode: CategoryFilterMode;
   newCategoryColor: string;
   expandedCategoryIds: Set<string>;
@@ -74,19 +72,7 @@ export interface PopupElements {
   openManagerButton: HTMLButtonElement;
   headerSyncButton: HTMLButtonElement;
   settingsToggleButton: HTMLButtonElement;
-  settingsCloseButton: HTMLButtonElement;
   statusBanner: HTMLDivElement;
-  settingsDrawer: HTMLElement;
-  lastSyncedText: HTMLParagraphElement;
-  drawerSyncButton: HTMLButtonElement;
-  exportButton: HTMLButtonElement;
-  importModeSelect: HTMLSelectElement;
-  importFileInput: HTMLInputElement;
-  importTriggerButton: HTMLButtonElement;
-  logLevelSelect: HTMLSelectElement;
-  logUsageText: HTMLParagraphElement;
-  downloadLogsButton: HTMLButtonElement;
-  clearLogsButton: HTMLButtonElement;
   controls: HTMLDivElement;
   searchInput: SearchInputHandle;
   tabFavButton: HTMLButtonElement;
@@ -128,7 +114,6 @@ export interface PopupActions {
     favorite: boolean,
   ): Promise<number | null>;
   refreshState(): Promise<void>;
-  refreshLogUsage(): Promise<void>;
   refreshTodayRss(forceRefresh?: boolean): Promise<void>;
   refreshCollectorSnapshot(): Promise<void>;
   copySingleChannelRss(channel: ChannelRecord): Promise<void>;
@@ -144,7 +129,6 @@ export interface PopupContext {
   logger: Logger;
   copyText: (text: string) => Promise<boolean>;
   openTab: (url: string) => Promise<void>;
-  downloadFile: (content: string, mimeType: string, filename: string) => void;
   now: () => Date;
   actions: PopupActions;
 }
@@ -154,7 +138,6 @@ export function createInitialPopupUiState(): PopupUiState {
     state: null,
     activeTab: "fav",
     query: "",
-    settingsOpen: false,
     catFilterMode: "all",
     newCategoryColor: CATEGORY_COLORS[0],
     expandedCategoryIds: new Set(),
@@ -249,48 +232,6 @@ export function reconcilePopupUiState(
     uiState.todayShortsInitialized = true;
     uiState.todayExcludeShorts = nextState.preferences.excludeShortsByDefault;
   }
-}
-
-export function formatLastSynced(iso: string | null): string {
-  if (!iso) {
-    return t("popupLastSyncedNone");
-  }
-  const date = new Date(iso);
-  if (Number.isNaN(date.getTime())) {
-    return t("popupLastSyncedValue", iso);
-  }
-  return t("popupLastSyncedValue", formatKstTimestamp(date));
-}
-
-export function formatKb(bytes: number): string {
-  return Math.round(bytes / 1024).toLocaleString("en-US");
-}
-
-export function formatLogFilename(date: Date): string {
-  const year = date.getUTCFullYear();
-  const month = String(date.getUTCMonth() + 1).padStart(2, "0");
-  const day = String(date.getUTCDate()).padStart(2, "0");
-  return `tubeshelf-logs-${year}-${month}-${day}.log`;
-}
-
-export function triggerFileDownload(
-  doc: Document,
-  win: Window,
-  content: string,
-  mimeType: string,
-  filename: string,
-): void {
-  const blob = new Blob([content], { type: mimeType });
-  const objectUrl = URL.createObjectURL(blob);
-  const anchor = doc.createElement("a");
-  anchor.href = objectUrl;
-  anchor.download = filename;
-  doc.body.appendChild(anchor);
-  anchor.click();
-  anchor.remove();
-  win.setTimeout(() => {
-    URL.revokeObjectURL(objectUrl);
-  }, 1000);
 }
 
 export function createSectionHeading(

@@ -13,6 +13,7 @@ import {
   copyTextToClipboard,
   createLogger,
   createTubeShelfStateStore,
+  formatSyncTriggerNotice,
   getUiLanguage,
   type Logger,
   openExtensionTab,
@@ -31,20 +32,16 @@ import {
 import { renderCategoriesTab } from "./categories-tab";
 import { renderFavoritesTab } from "./favorites-tab";
 import { renderLinkCollectorTab } from "./link-tab";
-import { bindSettingsDrawerEvents } from "./settings-drawer";
 import { buildPopupShell } from "./shell";
 import {
   createEmptyState,
   createInitialPopupUiState,
-  formatKb,
-  formatLastSynced,
   PAGE_SIZE,
   type PopupActions,
   type PopupContext,
   type PopupElements,
   type PopupUiState,
   reconcilePopupUiState,
-  triggerFileDownload,
 } from "./state";
 
 const defaultLogger = createLogger("popup");
@@ -100,7 +97,6 @@ export function createPopupController(
 
   let elements: PopupElements | null = null;
   let unsubscribeState: (() => void) | null = null;
-  let disposeDrawer: (() => void) | null = null;
   let todayRequestSeq = 0;
 
   function showStatus(message: string, tone: "info" | "error" = "info"): void {
@@ -119,10 +115,6 @@ export function createPopupController(
       nextState.channels.length,
       uncatCount,
     ]);
-    elements.lastSyncedText.textContent = formatLastSynced(
-      nextState.preferences.lastSyncedAt,
-    );
-    elements.logLevelSelect.value = nextState.preferences.logLevel;
 
     reconcilePopupUiState(uiState, nextState);
 
@@ -182,20 +174,32 @@ export function createPopupController(
     stateStore.setState(result.data.state);
   }
 
-  async function refreshLogUsage(): Promise<void> {
+  async function handleSyncClick(): Promise<void> {
     if (!elements) return;
-    const result = await requestRuntime(
-      { type: "TUBESHELF_GET_LOGS" },
-      "errFetchLogs",
-      transport,
-    );
-    if (result.ok) {
-      const maxKb = formatKb(result.data.maxBytesPerSlot);
-      elements.logUsageText.textContent = t("popupLogUsage", [
-        formatKb(result.data.activeBytes),
-        formatKb(result.data.archiveBytes),
-        maxKb,
-      ]);
+    elements.headerSyncButton.disabled = true;
+    elements.footerSyncButton.disabled = true;
+    try {
+      const result = await requestRuntime(
+        { type: "TUBESHELF_TRIGGER_SYNC" },
+        "errSyncRequestFailed",
+        transport,
+      );
+      if (!result.ok) {
+        showStatus(result.error, "error");
+        return;
+      }
+
+      const notice = formatSyncTriggerNotice(result.data.result);
+      if (notice.completed) {
+        await refreshState();
+        void refreshTodayRss(false);
+      }
+      showStatus(notice.message, notice.tone === "error" ? "error" : "info");
+    } finally {
+      if (elements) {
+        elements.headerSyncButton.disabled = false;
+        elements.footerSyncButton.disabled = false;
+      }
     }
   }
 
@@ -470,7 +474,6 @@ export function createPopupController(
       return result.data.affectedCount;
     },
     refreshState,
-    refreshLogUsage,
     refreshTodayRss,
     refreshCollectorSnapshot,
     copySingleChannelRss,
@@ -551,9 +554,6 @@ export function createPopupController(
       logger,
       copyText,
       openTab,
-      downloadFile: (content, mimeType, filename) => {
-        triggerFileDownload(doc, win, content, mimeType, filename);
-      },
       now: getNow,
       actions,
     };
@@ -561,9 +561,15 @@ export function createPopupController(
     elements.openManagerButton.addEventListener("click", () => {
       void openManagerDashboard(undefined, transport);
     });
-
-    const drawerBinding = bindSettingsDrawerEvents(ctx);
-    disposeDrawer = drawerBinding.dispose;
+    elements.settingsToggleButton.addEventListener("click", () => {
+      void openManagerDashboard("settings", transport);
+    });
+    elements.headerSyncButton.addEventListener("click", () => {
+      void handleSyncClick();
+    });
+    elements.footerSyncButton.addEventListener("click", () => {
+      void handleSyncClick();
+    });
 
     unsubscribeState = stateStore.subscribe((nextState, meta) => {
       const isExternalEdit =
@@ -571,7 +577,7 @@ export function createPopupController(
       applyState(nextState, isExternalEdit);
     });
 
-    await Promise.all([stateStore.start(), refreshLogUsage()]);
+    await stateStore.start();
     if (!stateStore.getState()) {
       showStatus(t("errLoadState"), "error");
     }
@@ -580,8 +586,6 @@ export function createPopupController(
 
   function dispose(): void {
     todayRequestSeq += 1;
-    disposeDrawer?.();
-    disposeDrawer = null;
     unsubscribeState?.();
     unsubscribeState = null;
     if (ownsStateStore) {

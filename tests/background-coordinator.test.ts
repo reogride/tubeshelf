@@ -365,6 +365,16 @@ describe("background coordinator and serialized store", () => {
     );
     expect(harness.focusedWindows).toEqual([1]);
 
+    await coordinator.handleMessage({
+      type: "TUBESHELF_OPEN_MANAGER",
+      view: "settings",
+    });
+    expect(harness.tabs).toHaveLength(managerTabCount);
+    expect(harness.tabs[0]?.url).toBe(
+      "moz-extension://test-uuid/manager/index.html?view=settings",
+    );
+    expect(harness.focusedWindows).toEqual([1, 1]);
+
     // Unsupported active tab returns unsupported collector snapshot
     const collectUnsupported = await coordinator.handleMessage({
       type: "TUBESHELF_COLLECT_PAGE_VIDEOS",
@@ -374,7 +384,7 @@ describe("background coordinator and serialized store", () => {
       type: "TUBESHELF_COLLECT_PAGE_VIDEOS",
       snapshot: {
         pageKind: "unsupported",
-        pageUrl: "moz-extension://test-uuid/manager/index.html?view=fav",
+        pageUrl: "moz-extension://test-uuid/manager/index.html?view=settings",
         pageTitle: "",
         videos: [],
         isAutoLoading: false,

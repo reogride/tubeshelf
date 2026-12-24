@@ -22,7 +22,8 @@ Firefox(MV3)와 Chrome/Chromium(MV3) 멀티 타겟 빌드를 지원하며 한국
 - **KST 오늘 신규 RSS (`오늘 +N`)**
   - 알림(`🔔`)이 켜진 카테고리의 채널 RSS(`feeds/videos.xml`, 동시 요청 5, 15분 캐시)를 확인해 KST 기준 오늘 업로드된 영상 수와 링크 목록을 제공합니다.
 - **JSON 백업 · 로그 · 다국어**
-  - `merge` / `overwrite` 모드의 JSON 백업 내보내기·가져오기, 6단계 회전 로그(`.log` 다운로드), 한국어/영어 i18n(317개 키)을 지원합니다.
+  - 팝업의 `[⚙]` 버튼은 Firefox/Chrome 팝업 포커스 상실 닫힘을 방지하기 위해 전체 탭 매니저의 **`백업 & 디버그 설정`(`manager/index.html?view=settings`)**으로 바로 열립니다.
+  - 구독 동기화 실행, `merge` / `overwrite` 모드의 JSON 백업 내보내기·가져오기, 6단계 회전 로그(`.log` 다운로드/비우기), 한국어/영어 i18n(317개 키)을 지원합니다.
 
 ---
 
@@ -74,3 +75,4 @@ npm run pack:firefox      # Firefox 빌드·검증 후 AMO 제출용 ZIP 2종 �
 
 - 아키텍처 및 계층 경계 가이드: [`docs/architecture.md`](./docs/architecture.md)
 - UI/UX 디자인 명세: [`docs/ui-design.md`](./docs/ui-design.md)
+- 에이전트 규칙 및 팝업 수명주기 제약: [`AGENTS.md`](./AGENTS.md), [`docs/agents/popup-lifecycle.md`](./docs/agents/popup-lifecycle.md)

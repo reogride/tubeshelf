@@ -15,9 +15,11 @@ import {
 } from "../domain";
 import {
   type BulkCategoryAssignMode,
+  createLogger,
   createTubeShelfStateStore,
   formatSyncTriggerNotice,
   getUiLanguage,
+  type Logger,
   type RuntimeTransport,
   requestRuntime,
   sendRuntimeMessage,
@@ -34,12 +36,18 @@ import {
   createPlusIcon,
   createRefreshIcon,
   createSearchInput,
+  createSettingsIcon,
   createStarButton,
   createToastController,
   type SearchInputHandle,
   type ToastController,
   type TubeShelfTheme,
 } from "../ui";
+import {
+  createManagerSettingsView,
+  type SettingsSyncRunResult,
+  triggerFileDownload,
+} from "./settings-view";
 
 const MANAGER_PAGE_SIZE = 120;
 
@@ -47,6 +55,7 @@ export type ManagerView =
   | { kind: "all" }
   | { kind: "uncat" }
   | { kind: "fav" }
+  | { kind: "settings" }
   | { kind: "category"; categoryId: string };
 
 export interface ManagerControllerOptions {
@@ -56,6 +65,9 @@ export interface ManagerControllerOptions {
   transport?: RuntimeTransport;
   stateStore?: TubeShelfStateStore;
   toast?: ToastController;
+  logger?: Logger;
+  downloadFile?: (content: string, mimeType: string, filename: string) => void;
+  now?: () => Date;
   initialView?: ManagerView;
 }
 
@@ -76,17 +88,20 @@ interface ManagerUiState {
 
 interface ManagerElements {
   syncButton: HTMLButtonElement;
+  settingsHeaderButton: HTMLButtonElement;
   navAllButton: HTMLButtonElement;
   navAllCount: HTMLSpanElement;
   navUncatButton: HTMLButtonElement;
   navUncatCount: HTMLSpanElement;
   navFavButton: HTMLButtonElement;
   navFavCount: HTMLSpanElement;
+  navSettingsButton: HTMLButtonElement;
   categoryList: HTMLDivElement;
   newCatInput: HTMLInputElement;
   newCatSubmit: HTMLButtonElement;
   viewTitle: HTMLHeadingElement;
   viewCount: HTMLSpanElement;
+  toolbarControls: HTMLDivElement;
   searchInput: SearchInputHandle;
   selectAllButton: HTMLButtonElement;
   selectAllLabel: Text;
@@ -120,7 +135,29 @@ function getInitialManagerView(win: Window): ManagerView {
   if (param === "fav") {
     return { kind: "fav" };
   }
+  if (param === "settings") {
+    return { kind: "settings" };
+  }
   return { kind: "all" };
+}
+
+function syncManagerUrl(win: Window, view: ManagerView): void {
+  if (typeof win.history?.replaceState !== "function") {
+    return;
+  }
+  const query =
+    view.kind === "uncat" || view.kind === "fav" || view.kind === "settings"
+      ? `?view=${view.kind}`
+      : "";
+  try {
+    win.history.replaceState(
+      null,
+      "",
+      `${win.location?.pathname ?? ""}${query}`,
+    );
+  } catch {
+    // Ignore history API errors in restricted or synthetic test environments.
+  }
 }
 
 function buildNavItem(
@@ -156,6 +193,8 @@ function getScopedChannels(
       return getUncategorizedChannels(state);
     case "fav":
       return getFavoriteChannels(state);
+    case "settings":
+      return [];
     case "category":
       return getChannelsInCategory(state, view.categoryId);
   }
@@ -172,6 +211,8 @@ function getViewHeading(
       return t("managerViewUncat");
     case "fav":
       return t("managerViewFav");
+    case "settings":
+      return t("popupSettingsTitle");
     case "category": {
       const matched = sortedCategories.find(
         (cat) => cat.id === view.categoryId,
@@ -190,6 +231,13 @@ export function createManagerController(
   const doc = options?.doc ?? document;
   const win = options?.win ?? window;
   const transport = options?.transport ?? sendRuntimeMessage;
+  const logger = options?.logger ?? createLogger("manager");
+  const downloadFile =
+    options?.downloadFile ??
+    ((content: string, mimeType: string, filename: string) => {
+      triggerFileDownload(doc, win, content, mimeType, filename);
+    });
+  const getNow = options?.now ?? (() => new Date());
   const ownsStateStore = !options?.stateStore;
   const stateStore =
     options?.stateStore ?? createTubeShelfStateStore({ transport });
@@ -249,6 +297,9 @@ export function createManagerController(
 
     brand.append(brandIcon, brandTitle);
 
+    const brandActions = doc.createElement("div");
+    brandActions.className = "ts-mgr-brand-actions";
+
     const syncButton = doc.createElement("button");
     syncButton.type = "button";
     syncButton.className = "ts-btn";
@@ -257,7 +308,15 @@ export function createManagerController(
       doc.createTextNode(t("popupSyncButton")),
     );
 
-    brandRow.append(brand, syncButton);
+    const settingsHeaderButton = doc.createElement("button");
+    settingsHeaderButton.type = "button";
+    settingsHeaderButton.className = "ts-mgr-header-btn";
+    settingsHeaderButton.title = t("popupSettingsTitle");
+    settingsHeaderButton.setAttribute("aria-label", t("popupSettingsTitle"));
+    settingsHeaderButton.appendChild(createSettingsIcon(15));
+
+    brandActions.append(syncButton, settingsHeaderButton);
+    brandRow.append(brand, brandActions);
 
     // Views section
     const viewsSection = doc.createElement("div");
@@ -275,7 +334,23 @@ export function createManagerController(
     const navUncat = buildNavItem(doc, t("managerViewUncat"));
     const navFav = buildNavItem(doc, t("managerViewFav"));
 
-    nav.append(navAll.button, navUncat.button, navFav.button);
+    const navSettingsButton = doc.createElement("button");
+    navSettingsButton.type = "button";
+    navSettingsButton.className = "ts-mgr-nav-item";
+
+    const navSettingsMain = doc.createElement("span");
+    navSettingsMain.className = "ts-mgr-nav-item-main";
+    const navSettingsLabel = doc.createElement("span");
+    navSettingsLabel.textContent = t("popupSettingsTitle");
+    navSettingsMain.append(createSettingsIcon(14), navSettingsLabel);
+    navSettingsButton.appendChild(navSettingsMain);
+
+    nav.append(
+      navAll.button,
+      navUncat.button,
+      navFav.button,
+      navSettingsButton,
+    );
     viewsSection.append(viewsTitle, nav);
 
     // Categories section
@@ -427,17 +502,20 @@ export function createManagerController(
 
     const el: ManagerElements = {
       syncButton,
+      settingsHeaderButton,
       navAllButton: navAll.button,
       navAllCount: navAll.countEl,
       navUncatButton: navUncat.button,
       navUncatCount: navUncat.countEl,
       navFavButton: navFav.button,
       navFavCount: navFav.countEl,
+      navSettingsButton,
       categoryList,
       newCatInput,
       newCatSubmit,
       viewTitle,
       viewCount,
+      toolbarControls,
       searchInput,
       selectAllButton,
       selectAllLabel,
@@ -452,6 +530,17 @@ export function createManagerController(
       bulkClearButton,
     };
 
+    const settingsView = createManagerSettingsView({
+      doc,
+      transport,
+      stateStore,
+      toast,
+      logger,
+      downloadFile,
+      now: getNow,
+      onRunSync: () => runSync(),
+    });
+
     let visibleChannelIds: string[] = [];
     const cardByChannelId = new Map<
       string,
@@ -459,6 +548,11 @@ export function createManagerController(
     >();
 
     function syncSelectionBarAndToggle(): void {
+      if (uiState.activeView.kind === "settings") {
+        el.bulkBar.hidden = true;
+        return;
+      }
+
       const selectedCount = uiState.selectedChannelIds.size;
       el.bulkBar.hidden = selectedCount === 0;
       el.bulkSummary.textContent = t("commonSelectedCount", selectedCount);
@@ -480,6 +574,16 @@ export function createManagerController(
     }
 
     function renderSidebar(): void {
+      const isSettingsActive = uiState.activeView.kind === "settings";
+      el.settingsHeaderButton.setAttribute(
+        "aria-current",
+        isSettingsActive ? "page" : "false",
+      );
+      el.navSettingsButton.setAttribute(
+        "aria-current",
+        isSettingsActive ? "page" : "false",
+      );
+
       const state = uiState.state;
       if (!state) return;
 
@@ -540,6 +644,7 @@ export function createManagerController(
         catBtn.addEventListener("click", () => {
           uiState.activeView = { kind: "category", categoryId: cat.id };
           uiState.pageLimit = MANAGER_PAGE_SIZE;
+          syncManagerUrl(win, uiState.activeView);
           renderAll();
         });
 
@@ -589,6 +694,24 @@ export function createManagerController(
     }
 
     function renderWorkspace(): void {
+      if (uiState.activeView.kind === "settings") {
+        el.viewTitle.textContent = t("popupSettingsTitle");
+        el.viewCount.textContent = "";
+        el.viewCount.hidden = true;
+        el.toolbarControls.hidden = true;
+        el.bulkBar.hidden = true;
+        visibleChannelIds = [];
+        cardByChannelId.clear();
+        if (settingsView.element.parentElement !== el.mainContainer) {
+          settingsView.clearStatus();
+          el.mainContainer.replaceChildren(settingsView.element);
+          void settingsView.refreshLogUsage();
+        }
+        return;
+      }
+
+      el.viewCount.hidden = false;
+      el.toolbarControls.hidden = false;
       el.mainContainer.replaceChildren();
       cardByChannelId.clear();
 
@@ -769,6 +892,7 @@ export function createManagerController(
 
     function applyState(nextState: TubeShelfState): void {
       uiState.state = nextState;
+      settingsView.applyState(nextState);
 
       const validCatIds = new Set(nextState.categories.map((cat) => cat.id));
       if (
@@ -776,6 +900,7 @@ export function createManagerController(
         !validCatIds.has(uiState.activeView.categoryId)
       ) {
         uiState.activeView = { kind: "all" };
+        syncManagerUrl(win, uiState.activeView);
       }
 
       const sortedCats = getSortedCategories(nextState);
@@ -942,21 +1067,54 @@ export function createManagerController(
       }
     }
 
+    async function runSync(): Promise<SettingsSyncRunResult> {
+      el.syncButton.disabled = true;
+      settingsView.setSyncDisabled(true);
+      try {
+        const result = await requestRuntime(
+          { type: "TUBESHELF_TRIGGER_SYNC" },
+          "errSyncRequestFailed",
+          transport,
+        );
+        if (!result.ok) {
+          toast.show(result.error);
+          return { ok: false, error: result.error };
+        }
+        const notice = formatSyncTriggerNotice(result.data.result);
+        if (notice.completed) {
+          await refreshState();
+          await settingsView.refreshLogUsage();
+        }
+        toast.show(notice.message);
+        return { ok: true, message: notice.message, tone: notice.tone };
+      } finally {
+        el.syncButton.disabled = false;
+        settingsView.setSyncDisabled(false);
+      }
+    }
+
+    function selectView(view: ManagerView): void {
+      uiState.activeView = view;
+      uiState.pageLimit = MANAGER_PAGE_SIZE;
+      syncManagerUrl(win, view);
+      renderAll();
+    }
+
     // Event bindings
     el.navAllButton.addEventListener("click", () => {
-      uiState.activeView = { kind: "all" };
-      uiState.pageLimit = MANAGER_PAGE_SIZE;
-      renderAll();
+      selectView({ kind: "all" });
     });
     el.navUncatButton.addEventListener("click", () => {
-      uiState.activeView = { kind: "uncat" };
-      uiState.pageLimit = MANAGER_PAGE_SIZE;
-      renderAll();
+      selectView({ kind: "uncat" });
     });
     el.navFavButton.addEventListener("click", () => {
-      uiState.activeView = { kind: "fav" };
-      uiState.pageLimit = MANAGER_PAGE_SIZE;
-      renderAll();
+      selectView({ kind: "fav" });
+    });
+    el.navSettingsButton.addEventListener("click", () => {
+      selectView({ kind: "settings" });
+    });
+    el.settingsHeaderButton.addEventListener("click", () => {
+      selectView({ kind: "settings" });
     });
 
     el.newCatSubmit.addEventListener("click", () => {
@@ -1011,32 +1169,15 @@ export function createManagerController(
       syncSelectionBarAndToggle();
     });
 
-    el.syncButton.addEventListener("click", async () => {
-      el.syncButton.disabled = true;
-      try {
-        const result = await requestRuntime(
-          { type: "TUBESHELF_TRIGGER_SYNC" },
-          "errSyncRequestFailed",
-          transport,
-        );
-        if (!result.ok) {
-          toast.show(result.error);
-          return;
-        }
-        const notice = formatSyncTriggerNotice(result.data.result);
-        if (notice.completed) {
-          await refreshState();
-        }
-        toast.show(notice.message);
-      } finally {
-        el.syncButton.disabled = false;
-      }
+    el.syncButton.addEventListener("click", () => {
+      void runSync();
     });
 
     unsubscribe = stateStore.subscribe((nextState) => {
       applyState(nextState);
     });
 
+    renderAll();
     await stateStore.start();
     if (!stateStore.getState()) {
       toast.show(t("errLoadState"));
